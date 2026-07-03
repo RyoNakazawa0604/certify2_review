@@ -9,6 +9,6 @@
 セキュリティ / 基礎理論 / IPアドレス / OSI / 正規化 / オブジェクト指向 / 損益分岐点
 
 ### 公開ページ
-https://ryonakazawa0604.github.io/certify2/
+https://ryonakazawa0604.github.io/certify2_review/
 
 ※過去問演習と併用する補助教材です。配点・正答率などは公式に基づくものではありません。
