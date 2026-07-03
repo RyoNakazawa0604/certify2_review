@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>正規化 ── サーティファイ2級 対策</title>
+<style>
+:root{
+  --sumi:#1B2A3A; --ai:#24405C; --ai-soft:#3A5A7D; --kinari:#F7F4EC; --card:#FFFFFF;
+  --enji:#9E2B36; --enji-soft:#C6717A; --shu:#E24A2B; --line:#D8D2C4; --ink2:#5A6B7D;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+body{margin:0; color:var(--sumi); background:var(--kinari); font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif; font-size:15px; line-height:1.8;}
+.wrap{max-width:720px; margin:0 auto; padding:0 16px 72px;}
+header{background:var(--sumi); color:var(--kinari); padding:20px 16px 16px; position:relative;}
+header .inner{max-width:720px; margin:0 auto;}
+.eyebrow{font-size:11px; letter-spacing:.28em; color:var(--enji-soft); margin-bottom:6px;}
+header h1{margin:0; font-family:"Hiragino Mincho ProN","Noto Serif JP",serif; font-size:25px; font-weight:600; letter-spacing:.02em;}
+header h1 .en{display:block; font-size:12px; letter-spacing:.24em; color:#9FB0C4; font-family:sans-serif; font-weight:400; margin-top:4px;}
+.rubytoggle{position:absolute; top:16px; right:14px; display:flex; align-items:center; gap:6px; font-size:11px; color:#9FB0C4; cursor:pointer; user-select:none;}
+.rubytoggle input{width:32px; height:18px; accent-color:var(--enji-soft);}
+ruby rt{font-size:.55em; color:var(--enji); font-weight:400;}
+body:not(.ruby-on) ruby rt{visibility:hidden;}
+.lead{background:var(--card); border:1px solid var(--line); border-left:4px solid var(--enji); border-radius:0 8px 8px 0; padding:12px 16px; margin:18px 0; font-size:14px;}
+.lead b{color:var(--enji);}
+h2{font-family:"Hiragino Mincho ProN","Noto Serif JP",serif; font-size:19px; font-weight:600; color:var(--sumi); margin:30px 0 4px; display:flex; align-items:baseline; gap:10px;}
+h2 .idx{font-family:sans-serif; font-size:12px; color:var(--enji); letter-spacing:.1em; border:1px solid var(--enji); border-radius:3px; padding:1px 7px; flex-shrink:0;}
+h2 + .sec-sub{font-size:12.5px; color:var(--ink2); margin:0 0 10px;}
+.demo{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin:8px 0 6px;}
+.terms-box{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:13px 16px; margin:14px 0;}
+.terms-box .tb-ttl{font-size:12px; letter-spacing:.08em; color:var(--enji); font-weight:700; margin-bottom:8px;}
+.terms-box dl{margin:0;}
+.terms-box dt{font-weight:700; font-size:14px; color:var(--ai); margin-top:10px;}
+.terms-box dt:first-of-type{margin-top:0;}
+.terms-box dd{margin:2px 0 0; font-size:13px; line-height:1.7;}
+.terms-box dd b{color:var(--enji);}
+.dbtable{width:100%; border-collapse:collapse; font-size:11.5px; margin:4px 0;}
+.dbtable caption{font-size:12px; font-weight:700; color:var(--ai); text-align:left; padding:4px 0; caption-side:top;}
+.dbtable th{background:var(--ai); color:#fff; padding:5px 6px; border:1px solid #16304a; font-size:10.5px;}
+.dbtable th.pk{background:var(--enji);}
+.dbtable td{border:1px solid var(--line); padding:4px 6px; text-align:center;}
+.dbtable td.dup{background:#FCEEE6; color:var(--shu); font-weight:700; transition:.3s;}
+.split-area{transition:.4s;}
+.tablecard{transition:.45s; opacity:1;}
+.tablecard.hide{opacity:0; max-height:0; overflow:hidden; margin:0; padding:0;}
+.split-result{display:none;}
+.split-result.show{display:block;}
+.split-result .two{display:flex; gap:10px; flex-wrap:wrap;}
+.split-result .two > div{flex:1; min-width:140px;}
+.arrow-split{text-align:center; font-size:20px; color:var(--enji); margin:6px 0;}
+.ctl{display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; justify-content:center;}
+.btn{font-family:inherit; font-size:13px; font-weight:600; cursor:pointer; border:1.5px solid var(--ai); background:var(--card); color:var(--ai); border-radius:7px; padding:8px 16px; transition:.15s;}
+.btn:hover{background:var(--ai); color:#fff;}
+.btn.primary{background:var(--ai); color:#fff;} .btn.primary:hover{background:var(--sumi); border-color:var(--sumi);}
+.cap{text-align:center; font-size:12.5px; color:var(--ink2); margin-top:12px; min-height:3em;}
+.cap b{color:var(--enji);}
+table.t{width:100%; border-collapse:collapse; margin:6px 0; font-size:13px; background:var(--card); border-radius:8px; overflow:hidden;}
+table.t th{background:var(--ai); color:#fff; padding:7px 9px; text-align:left; font-size:12.5px;}
+table.t td{border:1px solid var(--line); padding:7px 9px;} table.t td:first-child{font-weight:700; color:var(--ai); white-space:nowrap;}
+.mnemonic{background:var(--sumi); color:var(--kinari); border-radius:10px; padding:14px 16px; margin:16px 0;}
+.mnemonic .ttl{font-size:12px; letter-spacing:.15em; color:var(--enji-soft); margin-bottom:8px;}
+.mnemonic .big{font-family:"Hiragino Mincho ProN","Noto Serif JP",serif; font-size:15px; line-height:1.95;}
+.mnemonic .big .u{border-bottom:2px solid var(--shu); padding-bottom:1px;}
+.recall{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:14px 0;}
+.recall .q{font-weight:600; font-size:14.5px;}
+.hidden-a{margin-top:8px; background:#FBF3F0; border:1.5px dashed var(--shu); border-radius:7px; padding:0 12px; max-height:0; overflow:hidden; transition:max-height .3s ease, padding .3s ease;}
+.hidden-a.open{max-height:280px; padding:10px 12px;}
+.hidden-a .lbl{font-size:11px; font-weight:700; color:var(--shu); letter-spacing:.08em;}
+.recall .btn{margin-top:9px; font-size:12.5px; padding:6px 14px;}
+.quiz{background:var(--card); border:1px solid var(--line); border-top:4px solid var(--enji); border-radius:8px; padding:15px 16px; margin:16px 0;}
+.quiz .qh{font-size:12px; letter-spacing:.12em; color:var(--enji); font-weight:700; margin-bottom:8px;}
+.quiz .qtext{font-weight:600; font-size:15px; margin-bottom:10px;}
+.opt{display:block; width:100%; text-align:left; font-family:inherit; font-size:14px; border:1.5px solid var(--line); background:var(--kinari); border-radius:7px; padding:10px 13px; margin:7px 0; cursor:pointer; transition:.12s; color:var(--sumi);}
+.opt:hover{border-color:var(--ai-soft);}
+.opt.correct{border-color:#2E7D5B; background:#E8F5EE;} .opt.wrong{border-color:var(--shu); background:#FBECE8;}
+.opt:disabled{cursor:default;}
+.feedback{margin-top:8px; font-size:13px; padding:9px 12px; border-radius:7px; display:none;}
+.feedback.show{display:block;} .feedback.ok{background:#E8F5EE; color:#1E5C40;} .feedback.ng{background:#FBECE8; color:#9E2B36;}
+.nav-back{display:inline-block; margin:16px 0 0; font-size:13px; color:var(--ai); text-decoration:none;}
+.nav-back:hover{text-decoration:underline;}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <label class="rubytoggle"><input type="checkbox" id="rubyChk"><span>ふりがな</span></label>
+    <div class="eyebrow">サーティファイ2級 データベース</div>
+    <h1><ruby>正規化<rt>せいきか</rt></ruby><span class="en">NORMALIZATION</span></h1>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="lead">
+正規化は<b>「1つの表にデータを詰め込みすぎない」ための表の分け方</b>。同じ情報が何度も出てくる(重複)と、修正もれや矛盾が起きる。それを防ぐため表を分割する。下で「表が割れる」様子を確認できる。
+</div>
+
+<div class="terms-box">
+  <div class="tb-ttl">先に用語だけ ── 表(テーブル)の基本</div>
+  <dl>
+    <dt><ruby>主<rt>しゅ</rt></ruby>キー</dt>
+    <dd>その行を<b>1つに特定できる列</b>。表の中で値がかぶらない「見出し番号」のようなもの(例:社員番号)。複数の列を組にして主キーにすることもある(例:注文番号＋商品番号)。</dd>
+    <dt><ruby>外部<rt>がいぶ</rt></ruby>キー</dt>
+    <dd><b>別の表の主キーを指し示す列</b>。表と表をつなぐ「リンク」の役目。たとえば注文の表にある「商品番号」は、商品の表の主キーを指す外部キー。</dd>
+    <dt>「Aで決まる」(<ruby>関数従属<rt>かんすうじゅうぞく</rt></ruby>)</dt>
+    <dd>Aが決まれば Bも1つに決まる関係。「商品番号が決まれば商品名も決まる」など。正規化は、この<b>「何で決まるか」</b>を手がかりに表を分ける。</dd>
+  </dl>
+</div>
+
+<!-- signature: 表が割れる -->
+<h2><span class="idx">図解</span>表を分けてみる(第2正規形へ)</h2>
+<p class="sec-sub">主キーは「注文番号＋商品番号」。でも<b>商品名は商品番号だけで決まる</b>ので、同じ商品名が何度も重複する。これを別表に分ける。</p>
+<div class="demo">
+  <div class="split-area">
+    <div class="tablecard" id="beforeTable">
+      <table class="dbtable">
+        <caption>注文明細(分ける前)</caption>
+        <thead><tr><th class="pk">注文番号</th><th class="pk">商品番号</th><th>数量</th><th>商品名</th></tr></thead>
+        <tbody>
+          <tr><td>1001</td><td>A</td><td>2</td><td class="dup">りんご</td></tr>
+          <tr><td>1001</td><td>B</td><td>1</td><td class="dup">みかん</td></tr>
+          <tr><td>1002</td><td>A</td><td>3</td><td class="dup">りんご</td></tr>
+          <tr><td>1003</td><td>A</td><td>1</td><td class="dup">りんご</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="split-result" id="afterTables">
+      <div class="arrow-split">▼ 商品名を切り出す ▼</div>
+      <div class="two">
+        <div>
+          <table class="dbtable">
+            <caption>注文明細</caption>
+            <thead><tr><th class="pk">注文番号</th><th class="pk">商品番号</th><th>数量</th></tr></thead>
+            <tbody>
+              <tr><td>1001</td><td>A</td><td>2</td></tr>
+              <tr><td>1001</td><td>B</td><td>1</td></tr>
+              <tr><td>1002</td><td>A</td><td>3</td></tr>
+              <tr><td>1003</td><td>A</td><td>1</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <table class="dbtable">
+            <caption>商品マスタ</caption>
+            <thead><tr><th class="pk">商品番号</th><th>商品名</th></tr></thead>
+            <tbody>
+              <tr><td>A</td><td>りんご</td></tr>
+              <tr><td>B</td><td>みかん</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ctl">
+    <button class="btn primary" id="btnSplit">表を分ける</button>
+    <button class="btn" id="btnReset">もどす</button>
+  </div>
+  <div class="cap" id="cap">オレンジの「商品名」が<b>重複</b>している。ここが分割のサイン。</div>
+</div>
+
+<table class="t">
+  <tr><th>正規形</th><th>やること(ひとことで)</th></tr>
+  <tr><td>第1正規形</td><td>繰り返し項目をなくす(1マスに1つの値)</td></tr>
+  <tr><td>第2正規形</td><td>主キーの<b>一部</b>だけで決まる列を分ける</td></tr>
+  <tr><td>第3正規形</td><td>主キー以外の列で決まる列を分ける</td></tr>
+</table>
+
+<div class="mnemonic">
+  <div class="ttl">合言葉 ── 第2と第3の違い</div>
+  <div class="big"><span class="u">第2:主キーの一部</span>で決まる列を分離<br><span class="u">第3:主キー以外</span>で決まる列を分離</div>
+</div>
+
+<!-- 隠す→開く -->
+<h2><span class="idx">確認</span>思い出せる?</h2>
+<div class="recall">
+  <div class="q">Q. 主キーが「社員番号」の表に、部署コードと(部署コードで決まる)部署名がある。部署名を分けるのは第何正規形?</div>
+  <div class="hidden-a" id="ha1">
+    <span class="lbl">こたえ</span><br>
+    <b>第3正規形</b>。部署名は主キー(社員番号)ではなく、主キー以外の列(部署コード)で決まっている。これを推移的関数従属といい、その除去が第3正規形。※主キーの"一部"で決まる場合は第2正規形なので、区別に注意。
+  </div>
+  <button class="btn reveal-btn" data-target="ha1">こたえを見る</button>
+</div>
+
+<!-- クイズ -->
+<h2><span class="idx">クイズ</span>その場で1問</h2>
+<div class="quiz" data-answer="0">
+  <div class="qh">MINI QUIZ ─ 1問だけ</div>
+  <div class="qtext">正規化のいちばんの目的は?</div>
+  <button class="opt" data-i="0">データの重複や矛盾をなくす</button>
+  <button class="opt" data-i="1">検索の速度を必ず上げる</button>
+  <button class="opt" data-i="2">表の数を1つにまとめる</button>
+  <div class="feedback"></div>
+</div>
+
+
+<a class="nav-back" href="index.html">← 分野の一覧へ戻る</a>
+</div>
+
+<script>
+(function(){
+  document.getElementById('rubyChk').addEventListener('change',function(e){
+    document.body.classList.toggle('ruby-on', e.target.checked);
+  });
+  var before=document.getElementById('beforeTable'), after=document.getElementById('afterTables'), cap=document.getElementById('cap');
+  document.getElementById('btnSplit').addEventListener('click',function(){
+    before.classList.add('hide'); after.classList.add('show');
+    cap.innerHTML='2つの表に分けた。商品名は<b>商品マスタに1回だけ</b>。重複が消えた! 注文明細の「商品番号」が、商品マスタとつなぐ<b>外部キー</b>。';
+  });
+  document.getElementById('btnReset').addEventListener('click',function(){
+    before.classList.remove('hide'); after.classList.remove('show');
+    cap.innerHTML='オレンジの「商品名」が<b>重複</b>している。ここが分割のサイン。';
+  });
+  document.querySelectorAll('.reveal-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.getElementById(b.dataset.target).classList.add('open'); b.style.display='none';
+    });
+  });
+  document.querySelectorAll('.quiz').forEach(function(q){
+    var ans=parseInt(q.dataset.answer,10), fb=q.querySelector('.feedback');
+    q.querySelectorAll('.opt').forEach(function(o){
+      o.addEventListener('click',function(){
+        var i=parseInt(o.dataset.i,10);
+        q.querySelectorAll('.opt').forEach(function(x){x.disabled=true;});
+        if(i===ans){o.classList.add('correct'); fb.className='feedback show ok'; fb.textContent='正解! 重複をなくし、修正もれや矛盾を防ぐのが正規化の目的。';}
+        else{o.classList.add('wrong'); q.querySelector('.opt[data-i="'+ans+'"]').classList.add('correct'); fb.className='feedback show ng'; fb.textContent='惜しい。目的はデータの重複・矛盾をなくすこと。速度向上や表の統合ではない。';}
+      });
+    });
+  });
+
+})();
+</script>
+</body>
+</html>

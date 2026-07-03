@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>損益分岐点 ── サーティファイ2級 対策</title>
+<style>
+:root{
+  --sumi:#1B2A3A; --ai:#24405C; --ai-soft:#3A5A7D; --kinari:#F7F4EC; --card:#FFFFFF;
+  --enji:#9E2B36; --enji-soft:#C6717A; --shu:#E24A2B; --line:#D8D2C4; --ink2:#5A6B7D;
+  --profit:#2E7D5B; --loss:#C0453F;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+body{margin:0; color:var(--sumi); background:var(--kinari); font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif; font-size:15px; line-height:1.8;}
+.wrap{max-width:720px; margin:0 auto; padding:0 16px 72px;}
+header{background:var(--sumi); color:var(--kinari); padding:20px 16px 16px; position:relative;}
+header .inner{max-width:720px; margin:0 auto;}
+.eyebrow{font-size:11px; letter-spacing:.28em; color:var(--enji-soft); margin-bottom:6px;}
+header h1{margin:0; font-family:"Hiragino Mincho ProN","Noto Serif JP",serif; font-size:25px; font-weight:600; letter-spacing:.02em;}
+header h1 .en{display:block; font-size:12px; letter-spacing:.24em; color:#9FB0C4; font-family:sans-serif; font-weight:400; margin-top:4px;}
+.rubytoggle{position:absolute; top:16px; right:14px; display:flex; align-items:center; gap:6px; font-size:11px; color:#9FB0C4; cursor:pointer; user-select:none;}
+.rubytoggle input{width:32px; height:18px; accent-color:var(--enji-soft);}
+ruby rt{font-size:.55em; color:var(--enji); font-weight:400;}
+body:not(.ruby-on) ruby rt{visibility:hidden;}
+.lead{background:var(--card); border:1px solid var(--line); border-left:4px solid var(--enji); border-radius:0 8px 8px 0; padding:12px 16px; margin:18px 0; font-size:14px;}
+.lead b{color:var(--enji);}
+h2{font-family:"Hiragino Mincho ProN","Noto Serif JP",serif; font-size:19px; font-weight:600; color:var(--sumi); margin:30px 0 4px; display:flex; align-items:baseline; gap:10px;}
+h2 .idx{font-family:sans-serif; font-size:12px; color:var(--enji); letter-spacing:.1em; border:1px solid var(--enji); border-radius:3px; padding:1px 7px; flex-shrink:0;}
+h2 + .sec-sub{font-size:12.5px; color:var(--ink2); margin:0 0 10px;}
+.demo{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin:8px 0 6px;}
+.chartwrap{position:relative;}
+svg.chart{width:100%; height:auto; display:block;}
+.slider-row{display:flex; align-items:center; gap:12px; margin:14px 0 4px;}
+.slider-row label{font-size:13px; font-weight:700; color:var(--ai); white-space:nowrap;}
+input[type=range]{flex:1; accent-color:var(--enji);}
+.results{display:flex; gap:10px; margin-top:10px;}
+.rescard{flex:1; border-radius:8px; padding:9px; text-align:center; border:1.5px solid var(--line); background:#F7F9FB;}
+.rescard .rlbl{font-size:11px; color:var(--ink2);}
+.rescard .rval{font-family:monospace; font-size:18px; font-weight:700;}
+.rescard.state .rval{font-family:inherit; font-size:16px;}
+.cap{text-align:center; font-size:12.5px; color:var(--ink2); margin-top:10px; min-height:2.4em;}
+.cap b{color:var(--enji);}
+.formula{background:var(--sumi); color:#fff; border-radius:8px; padding:12px 14px; margin:14px 0; text-align:center;}
+.formula .f{font-family:monospace; font-size:16px; font-weight:700; color:#fff;}
+.formula .why{font-size:11.5px; color:#9FB0C4; margin-top:6px;}
+.formula .why b{color:var(--shu);}
+table.t{width:100%; border-collapse:collapse; margin:6px 0; font-size:13px; background:var(--card); border-radius:8px; overflow:hidden;}
+table.t th{background:var(--ai); color:#fff; padding:7px 9px; text-align:left; font-size:12.5px;}
+table.t td{border:1px solid var(--line); padding:7px 9px;} table.t td:first-child{font-weight:700; color:var(--ai); white-space:nowrap;}
+.recall{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:14px 0;}
+.recall .q{font-weight:600; font-size:14.5px;}
+.hidden-a{margin-top:8px; background:#FBF3F0; border:1.5px dashed var(--shu); border-radius:7px; padding:0 12px; max-height:0; overflow:hidden; transition:max-height .3s ease, padding .3s ease;}
+.hidden-a.open{max-height:240px; padding:10px 12px;}
+.hidden-a .lbl{font-size:11px; font-weight:700; color:var(--shu); letter-spacing:.08em;}
+.recall .btn{margin-top:9px; font-size:12.5px; padding:6px 14px;}
+.btn{font-family:inherit; font-size:13px; font-weight:600; cursor:pointer; border:1.5px solid var(--ai); background:var(--card); color:var(--ai); border-radius:7px; padding:8px 16px; transition:.15s;}
+.btn:hover{background:var(--ai); color:#fff;}
+.quiz{background:var(--card); border:1px solid var(--line); border-top:4px solid var(--enji); border-radius:8px; padding:15px 16px; margin:16px 0;}
+.quiz .qh{font-size:12px; letter-spacing:.12em; color:var(--enji); font-weight:700; margin-bottom:8px;}
+.quiz .qtext{font-weight:600; font-size:15px; margin-bottom:10px;}
+.opt{display:block; width:100%; text-align:left; font-family:inherit; font-size:14px; border:1.5px solid var(--line); background:var(--kinari); border-radius:7px; padding:10px 13px; margin:7px 0; cursor:pointer; transition:.12s; color:var(--sumi);}
+.opt:hover{border-color:var(--ai-soft);}
+.opt.correct{border-color:#2E7D5B; background:#E8F5EE;} .opt.wrong{border-color:var(--shu); background:#FBECE8;}
+.opt:disabled{cursor:default;}
+.feedback{margin-top:8px; font-size:13px; padding:9px 12px; border-radius:7px; display:none;}
+.feedback.show{display:block;} .feedback.ok{background:#E8F5EE; color:#1E5C40;} .feedback.ng{background:#FBECE8; color:#9E2B36;}
+.nav-back{display:inline-block; margin:16px 0 0; font-size:13px; color:var(--ai); text-decoration:none;}
+.nav-back:hover{text-decoration:underline;}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <label class="rubytoggle"><input type="checkbox" id="rubyChk"><span>ふりがな</span></label>
+    <div class="eyebrow">サーティファイ2級 企業活動・会計</div>
+    <h1><ruby>損益分岐点<rt>そんえきぶんきてん</rt></ruby><span class="en">BREAK-EVEN POINT</span></h1>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="lead">
+公式を丸暗記すると忘れる。大事なのは<b>「売上が費用を追い越す瞬間」</b>という意味。それより売れば黒字、少なければ赤字。その境目が<b>損益分岐点</b>。下のスライダーで販売数を動かすと、赤字→黒字の切りかわりを確認できる。
+</div>
+
+<!-- signature: 数量スライダー -->
+<h2><span class="idx">図解</span>売れば売るほど?</h2>
+<p class="sec-sub">1個1,000円、材料費1個600円、固定費20万円。販売数を動かすと、利益(緑)か損失(赤)が見える。</p>
+<div class="demo">
+  <div class="chartwrap">
+    <svg class="chart" viewBox="0 0 340 210" xmlns="http://www.w3.org/2000/svg" aria-label="損益分岐点グラフ">
+      <!-- 軸 -->
+      <line x1="40" y1="180" x2="330" y2="180" stroke="#1B2A3A" stroke-width="1.5"/>
+      <line x1="40" y1="180" x2="40" y2="14" stroke="#1B2A3A" stroke-width="1.5"/>
+      <text x="6" y="20" font-size="9" fill="#5A6B7D">円</text>
+      <text x="298" y="196" font-size="9" fill="#5A6B7D">販売数</text>
+      <!-- 以下の座標はJSが計算して設定する -->
+      <line id="fixLine" stroke="#5A6B7D" stroke-width="1.2" stroke-dasharray="4 3"/>
+      <text id="fixLabel" font-size="8.5" fill="#5A6B7D">固定費 20万</text>
+      <line id="costLine" stroke="#24405C" stroke-width="2.5"/>
+      <text id="costLabel" font-size="9" fill="#24405C" font-weight="700">総費用</text>
+      <line id="revLine" stroke="#9E2B36" stroke-width="2.5"/>
+      <text id="revLabel" font-size="9" fill="#9E2B36" font-weight="700">売上</text>
+      <line id="curLine" stroke="#E24A2B" stroke-width="1.5" stroke-dasharray="3 2"/>
+      <circle id="bep" r="5" fill="#FFE066" stroke="#1B2A3A" stroke-width="2"/>
+      <text id="bepLabel" font-size="8.5" fill="#9E7A00" font-weight="700">損益分岐点</text>
+      <circle id="curDot" r="4" fill="#E24A2B"/>
+    </svg>
+  </div>
+  <div class="slider-row">
+    <label>販売数 =</label>
+    <input type="range" id="qty" min="0" max="800" value="500" step="50">
+    <span style="font-family:monospace; font-weight:700; color:var(--enji); min-width:3.2em; text-align:right" id="qtyNum">500</span>
+  </div>
+  <div class="results">
+    <div class="rescard"><div class="rlbl">売上</div><div class="rval" id="rev" style="color:var(--enji)">50万</div></div>
+    <div class="rescard"><div class="rlbl">総費用</div><div class="rval" id="cost" style="color:var(--ai)">50万</div></div>
+    <div class="rescard state"><div class="rlbl">損益</div><div class="rval" id="state">±0</div></div>
+  </div>
+  <div class="cap" id="cap">販売数500個で売上=費用。ちょうど<b>損益ゼロ=損益分岐点</b>。</div>
+</div>
+
+<div class="formula">
+  <div class="f">損益分岐点売上高 = 固定費 ÷ (1 − 変動費率)</div>
+  <div class="why">変動費率 = 1個の材料費 ÷ 1個の売値 = 600/1000 = 0.6。<br>20万 ÷ (1−0.6) = 20万 ÷ 0.4 = <b>50万円</b>(=500個)</div>
+</div>
+
+<table class="t">
+  <tr><th>用語</th><th>意味</th></tr>
+  <tr><td>固定費</td><td>売れなくてもかかる費用(家賃・人件費)</td></tr>
+  <tr><td>変動費</td><td>売れた分だけかかる費用(材料費)</td></tr>
+  <tr><td>限界利益率</td><td>1 − 変動費率。売上のうち利益に回る割合</td></tr>
+</table>
+
+<!-- 隠す→開く -->
+<h2><span class="idx">確認</span>思い出せる?</h2>
+<div class="recall">
+  <div class="q">Q. 固定費300万・変動費率40%のとき、損益分岐点売上高は?</div>
+  <div class="hidden-a" id="ha1">
+    <span class="lbl">こたえ</span><br>
+    <b>500万円</b>。300万 ÷ (1 − 0.4) = 300万 ÷ 0.6 = 500万。分母の「1 − 変動費率」は、売上100円あたり利益に回る割合(限界利益率)。目標利益がある場合は、固定費に目標利益を足してから割る。
+  </div>
+  <button class="btn reveal-btn" data-target="ha1">こたえを見る</button>
+</div>
+
+<!-- クイズ -->
+<h2><span class="idx">クイズ</span>その場で1問</h2>
+<div class="quiz" data-answer="2">
+  <div class="qh">MINI QUIZ ─ 1問だけ</div>
+  <div class="qtext">固定費100万・変動費率50%。損益分岐点売上高は?</div>
+  <button class="opt" data-i="0">150万円</button>
+  <button class="opt" data-i="1">50万円</button>
+  <button class="opt" data-i="2">200万円</button>
+  <div class="feedback"></div>
+</div>
+
+
+<a class="nav-back" href="index.html">← 分野の一覧へ戻る</a>
+</div>
+
+<script>
+(function(){
+  document.getElementById('rubyChk').addEventListener('change',function(e){
+    document.body.classList.toggle('ruby-on', e.target.checked);
+  });
+  // 損益スライダー
+  var qty=document.getElementById('qty');
+  var price=1000, varcost=600, fixed=200000;
+  var Qmax=800;                          // スライダー最大 = x軸の右端
+  var Ymax=price*Qmax;                   // 80万 = y軸の上端(売上の最大値)
+  var bepQty=fixed/(price-varcost);      // 損益分岐点の販売数 = 200000/400 = 500
+  // 座標変換: 販売数→x, 金額→y (グラフ枠 x:40-330, y:180(0円)-30(Ymax))
+  var X0=40, X1=330, Y0=180, Y1=30;
+  function qx(q){ return X0 + (q/Qmax)*(X1-X0); }
+  function yy(yen){ return Y0 - (yen/Ymax)*(Y0-Y1); }
+  function setLine(id,x1,y1,x2,y2){ var e=document.getElementById(id);
+    e.setAttribute('x1',x1); e.setAttribute('y1',y1); e.setAttribute('x2',x2); e.setAttribute('y2',y2); }
+  function setPt(id,cx,cy){ var e=document.getElementById(id); e.setAttribute('cx',cx); e.setAttribute('cy',cy); }
+  function setText(id,x,y){ var e=document.getElementById(id); e.setAttribute('x',x); e.setAttribute('y',y); }
+
+  // 固定線を一度だけ計算配置(スライダーに依存しない部分)
+  function drawStatic(){
+    // 固定費ライン(水平): 全域で fixed 円
+    setLine('fixLine', X0, yy(fixed), X1, yy(fixed));
+    setText('fixLabel', X0+4, yy(fixed)-4);
+    // 総費用線: 0個→fixed円, Qmax個→fixed+varcost*Qmax円
+    setLine('costLine', qx(0), yy(fixed), qx(Qmax), yy(fixed+varcost*Qmax));
+    setText('costLabel', qx(Qmax)-58, yy(fixed+varcost*Qmax)-4);
+    // 売上線: 0個→0円, Qmax個→price*Qmax円(=Ymax→y=Y1)
+    setLine('revLine', qx(0), yy(0), qx(Qmax), yy(Ymax));
+    setText('revLabel', qx(Qmax)-34, yy(Ymax)+2);
+    // 損益分岐点マーカー: 販売数bepQtyでの売上(=費用)の座標
+    var bx=qx(bepQty), by=yy(price*bepQty);
+    setPt('bep', bx, by);
+    setText('bepLabel', bx-52, by+3);
+  }
+  drawStatic();
+
+  var rev=document.getElementById('rev'), cost=document.getElementById('cost'), state=document.getElementById('state');
+  var qtyNum=document.getElementById('qtyNum'), cap=document.getElementById('cap');
+  function man(v){ return (v/10000).toLocaleString()+'万'; }
+  function update(){
+    var q=parseInt(qty.value,10);
+    var r=price*q, c=fixed+varcost*q, profit=r-c;
+    qtyNum.textContent=q; rev.textContent=man(r); cost.textContent=man(c);
+    // 現在位置の縦線と、売上線上の赤ドット
+    var x=qx(q);
+    setLine('curLine', x, Y1-16, x, Y0);
+    setPt('curDot', x, yy(r));
+    if(profit>0){ state.textContent='黒字 +'+man(profit); state.style.color='var(--profit)';
+      cap.innerHTML='販売数'+q+'個。売上が費用を<b>追い越して黒字</b>('+man(profit)+'の利益)。'; }
+    else if(profit<0){ state.textContent='赤字 '+man(profit); state.style.color='var(--loss)';
+      cap.innerHTML='販売数'+q+'個。まだ費用の方が大きく<b>赤字</b>('+man(profit)+')。'; }
+    else{ state.textContent='±0'; state.style.color='var(--sumi)';
+      cap.innerHTML='販売数'+q+'個で売上=費用。ちょうど<b>損益ゼロ=損益分岐点</b>。'; }
+  }
+  qty.addEventListener('input',update); update();
+
+  document.querySelectorAll('.reveal-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.getElementById(b.dataset.target).classList.add('open'); b.style.display='none';
+    });
+  });
+  document.querySelectorAll('.quiz').forEach(function(q){
+    var ans=parseInt(q.dataset.answer,10), fb=q.querySelector('.feedback');
+    q.querySelectorAll('.opt').forEach(function(o){
+      o.addEventListener('click',function(){
+        var i=parseInt(o.dataset.i,10);
+        q.querySelectorAll('.opt').forEach(function(x){x.disabled=true;});
+        if(i===ans){o.classList.add('correct'); fb.className='feedback show ok'; fb.textContent='正解! 100万 ÷ (1−0.5) = 100万 ÷ 0.5 = 200万円。';}
+        else{o.classList.add('wrong'); q.querySelector('.opt[data-i="'+ans+'"]').classList.add('correct'); fb.className='feedback show ng'; fb.textContent='惜しい。100万 ÷ (1−0.5) = 200万円。分母は限界利益率0.5。';}
+      });
+    });
+  });
+
+})();
+</script>
+</body>
+</html>

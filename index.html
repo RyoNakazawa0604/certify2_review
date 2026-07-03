@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>サーティファイ2級 対策 ── 分野マップ</title>
+<style>
+:root{
+  --sumi:#1B2A3A; --ai:#24405C; --ai-soft:#3A5A7D; --kinari:#F7F4EC; --card:#FFFFFF;
+  --enji:#9E2B36; --enji-soft:#C6717A; --shu:#E24A2B; --line:#D8D2C4; --ink2:#5A6B7D;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+body{margin:0; color:var(--sumi); background:var(--kinari); font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif; font-size:15px; line-height:1.8;}
+.wrap{max-width:720px; margin:0 auto; padding:0 16px 60px;}
+header{background:var(--sumi); color:var(--kinari); padding:26px 16px 20px; position:relative;}
+header .inner{max-width:720px; margin:0 auto;}
+.eyebrow{font-size:11px; letter-spacing:.28em; color:var(--enji-soft); margin-bottom:8px;}
+header h1{margin:0; font-family:"Hiragino Mincho ProN","Noto Serif JP",serif; font-size:27px; font-weight:600; letter-spacing:.02em; line-height:1.35;}
+header .tagline{font-size:13px; color:#C7D2E0; margin-top:8px;}
+.rubytoggle{position:absolute; top:18px; right:14px; display:flex; align-items:center; gap:6px; font-size:11px; color:#9FB0C4; cursor:pointer; user-select:none;}
+.rubytoggle input{width:32px; height:18px; accent-color:var(--enji-soft);}
+ruby rt{font-size:.55em; color:var(--enji); font-weight:400;}
+body:not(.ruby-on) ruby rt{visibility:hidden;}
+.howto{background:var(--card); border:1px solid var(--line); border-left:4px solid var(--ai); border-radius:0 8px 8px 0; padding:12px 15px; margin:18px 0; font-size:12.5px;}
+.howto b{color:var(--ai);}
+.syscat{display:flex; align-items:center; gap:8px; margin:24px 0 4px;}
+.syscat .bar{width:5px; height:18px; border-radius:3px;}
+.syscat.tech .bar{background:var(--ai);} .syscat.dev .bar{background:var(--enji);} .syscat.str .bar{background:#B8892B;}
+.syscat h2{font-family:"Hiragino Mincho ProN","Noto Serif JP",serif; font-size:16px; font-weight:600; margin:0;}
+.card-link{display:block; text-decoration:none; color:inherit; background:var(--card); border:1px solid var(--line); border-radius:10px; padding:13px 15px; margin:9px 0; transition:.15s; box-shadow:2px 2px 0 rgba(27,42,74,.05);}
+.card-link:hover{border-color:var(--ai); transform:translateY(-1px);}
+.card-top{display:flex; align-items:center; gap:12px;}
+.cinfo{flex:1;}
+.cname{font-weight:700; font-size:15.5px;}
+.cdesc{font-size:11.5px; color:var(--ink2); margin-top:1px;}
+.go{font-size:16px; color:var(--ai-soft); flex-shrink:0;}
+.footer-note{text-align:center; font-size:11px; color:var(--ink2); margin-top:22px;}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <label class="rubytoggle"><input type="checkbox" id="rubyChk"><span>ふりがな</span></label>
+    <div class="eyebrow">サーティファイ 情報処理技術者能力認定試験</div>
+    <h1>2級 分野マップ</h1>
+    <div class="tagline">図を動かして理解する、7分野の解説集。</div>
+  </div>
+</header>
+<div class="wrap">
+  <div class="howto">
+    各カードから分野の解説ページへ。ページ内の<b>図は自分で動かせる</b>ようになっていて、最後に1問クイズがあります。漢字にふりがなを付けたいときは、各ページ右上の<b>ふりがな</b>をオン。
+  </div>
+  <div class="syscat tech"><div class="bar"></div><h2>テクノロジ系</h2></div>
+  <a class="card-link" href="security.html">
+    <div class="card-top">
+      <div class="cinfo"><div class="cname">セキュリティ</div><div class="cdesc"><ruby>暗号化<rt>あんごうか</rt></ruby>と<ruby>署名<rt>しょめい</rt></ruby>の鍵の向き</div></div>
+      <span class="go">→</span></div>
+  </a>
+  <a class="card-link" href="kiso.html">
+    <div class="card-top">
+      <div class="cinfo"><div class="cname">基礎理論</div><div class="cdesc">基数変換・2の<ruby>補数<rt>ほすう</rt></ruby></div></div>
+      <span class="go">→</span></div>
+  </a>
+  <a class="card-link" href="ip.html">
+    <div class="card-top">
+      <div class="cinfo"><div class="cname">IPアドレス</div><div class="cdesc">サブネットと使える台数</div></div>
+      <span class="go">→</span></div>
+  </a>
+  <a class="card-link" href="osi.html">
+    <div class="card-top">
+      <div class="cinfo"><div class="cname">OSI参照モデル</div><div class="cdesc">7つの<ruby>階層<rt>かいそう</rt></ruby>とカプセル化</div></div>
+      <span class="go">→</span></div>
+  </a>
+  <a class="card-link" href="normal.html">
+    <div class="card-top">
+      <div class="cinfo"><div class="cname">正規化</div><div class="cdesc">表の分け方(第2・第3<ruby>正規形<rt>せいきけい</rt></ruby>)</div></div>
+      <span class="go">→</span></div>
+  </a>
+  <div class="syscat dev"><div class="bar"></div><h2>開発技術</h2></div>
+  <a class="card-link" href="oop.html">
+    <div class="card-top">
+      <div class="cinfo"><div class="cname">オブジェクト<ruby>指向<rt>しこう</rt></ruby></div><div class="cdesc">クラスとインスタンス</div></div>
+      <span class="go">→</span></div>
+  </a>
+  <div class="syscat str"><div class="bar"></div><h2>ストラテジ系</h2></div>
+  <a class="card-link" href="bep.html">
+    <div class="card-top">
+      <div class="cinfo"><div class="cname"><ruby>損益分岐点<rt>そんえきぶんきてん</rt></ruby></div><div class="cdesc">赤字と黒字の<ruby>境目<rt>さかいめ</rt></ruby></div></div>
+      <span class="go">→</span></div>
+  </a>
+  <div class="footer-note">情報処理技術者能力認定試験 2級の出題範囲のうち、7分野を図解したものです。</div>
+</div>
+<script>
+(function(){
+  document.getElementById('rubyChk').addEventListener('change',function(e){
+    document.body.classList.toggle('ruby-on', e.target.checked);
+  });
+})();
+</script>
+</body>
+</html>

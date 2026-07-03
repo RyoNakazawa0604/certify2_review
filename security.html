@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>セキュリティ ── サーティファイ2級 対策</title>
+<style>
+:root{
+  --sumi:#1B2A3A; --ai:#24405C; --ai-soft:#3A5A7D; --kinari:#F7F4EC; --card:#FFFFFF;
+  --enji:#9E2B36; --enji-soft:#C6717A; --shu:#E24A2B; --line:#D8D2C4; --ink2:#5A6B7D;
+  --gold:#B8892B;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+body{margin:0; color:var(--sumi); background:var(--kinari); font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif; font-size:15px; line-height:1.8;}
+.wrap{max-width:720px; margin:0 auto; padding:0 16px 72px;}
+header{background:var(--sumi); color:var(--kinari); padding:20px 16px 16px; position:relative;}
+header .inner{max-width:720px; margin:0 auto;}
+.eyebrow{font-size:11px; letter-spacing:.28em; color:var(--enji-soft); margin-bottom:6px;}
+header h1{margin:0; font-family:"Hiragino Mincho ProN","Noto Serif JP",serif; font-size:26px; font-weight:600; letter-spacing:.02em;}
+header h1 .en{display:block; font-size:12px; letter-spacing:.24em; color:#9FB0C4; font-family:sans-serif; font-weight:400; margin-top:4px;}
+.rubytoggle{position:absolute; top:16px; right:14px; display:flex; align-items:center; gap:6px; font-size:11px; color:#9FB0C4; cursor:pointer; user-select:none;}
+.rubytoggle input{width:32px; height:18px; accent-color:var(--enji-soft);}
+ruby rt{font-size:.55em; color:var(--enji); font-weight:400;}
+body:not(.ruby-on) ruby rt{visibility:hidden;}
+.lead{background:var(--card); border:1px solid var(--line); border-left:4px solid var(--enji); border-radius:0 8px 8px 0; padding:12px 16px; margin:18px 0; font-size:14px;}
+.lead b{color:var(--enji);}
+h2{font-family:"Hiragino Mincho ProN","Noto Serif JP",serif; font-size:19px; font-weight:600; color:var(--sumi); margin:30px 0 4px; display:flex; align-items:baseline; gap:10px;}
+h2 .idx{font-family:sans-serif; font-size:12px; color:var(--enji); letter-spacing:.1em; border:1px solid var(--enji); border-radius:3px; padding:1px 7px; flex-shrink:0;}
+h2 + .sec-sub{font-size:12.5px; color:var(--ink2); margin:0 0 10px;}
+/* 鍵の向きアニメ(signature) */
+.keydemo{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin:8px 0 6px;}
+.modetab{display:flex; gap:0; margin-bottom:14px; border:1.5px solid var(--ai); border-radius:8px; overflow:hidden;}
+.modetab button{flex:1; font-family:inherit; font-size:13.5px; font-weight:700; border:none; background:var(--card); color:var(--ai); padding:9px 0; cursor:pointer; transition:.15s;}
+.modetab button.on{background:var(--ai); color:#fff;}
+.kstage{position:relative; height:200px; background:linear-gradient(180deg,#EEF2F6,#E4EAF0); border-radius:8px; overflow:hidden;}
+.actor{position:absolute; top:50%; transform:translateY(-50%); width:88px; text-align:center;}
+.actor.a{left:14px;} .actor.b{right:14px;}
+.avatar{width:56px; height:56px; border-radius:50%; margin:0 auto 4px; display:flex; align-items:center; justify-content:center; font-size:24px; background:var(--ai); color:#fff; font-weight:700;}
+.actor.b .avatar{background:var(--enji);}
+.actor .nm{font-size:12px; font-weight:700;} .actor .role{font-size:10px; color:var(--ink2);}
+.travel{position:absolute; top:50%; left:110px; transform:translateY(-50%); transition:left .8s cubic-bezier(.4,0,.2,1);}
+.msg-lock{font-size:26px;}
+.keyicon{position:absolute; font-size:20px; opacity:0; transition:opacity .3s; top:26px;}
+.env-caption{text-align:center; font-size:12.5px; color:var(--ink2); margin-top:12px; min-height:3.4em;}
+.env-caption b{color:var(--enji);} .env-caption .kk{color:var(--shu); font-weight:700;}
+.kctl{display:flex; gap:8px; margin-top:6px; justify-content:center;}
+.btn{font-family:inherit; font-size:13px; font-weight:600; cursor:pointer; border:1.5px solid var(--ai); background:var(--card); color:var(--ai); border-radius:7px; padding:8px 16px; transition:.15s;}
+.btn:hover{background:var(--ai); color:#fff;}
+.btn.primary{background:var(--ai); color:#fff;} .btn.primary:hover{background:var(--sumi); border-color:var(--sumi);}
+/* 比較表 */
+.cmp{width:100%; border-collapse:collapse; margin:6px 0; font-size:13px; background:var(--card); border-radius:8px; overflow:hidden;}
+.cmp th{background:var(--ai); color:#fff; padding:8px 10px; text-align:left; font-size:12.5px;}
+.cmp td{border:1px solid var(--line); padding:8px 10px; vertical-align:top;}
+.cmp .rowh{background:#EDF1F5; font-weight:700; color:var(--ai); width:6.5em;}
+/* 攻撃対策ペア */
+.attack{border:1px solid var(--line); border-radius:8px; margin:7px 0; overflow:hidden; background:var(--card);}
+.attack summary{list-style:none; cursor:pointer; padding:11px 14px; display:flex; align-items:center; gap:10px;}
+.attack summary::-webkit-details-marker{display:none;}
+.atag{font-size:11px; font-weight:700; color:#fff; background:var(--enji); border-radius:4px; padding:2px 9px; flex-shrink:0;}
+.aname{font-weight:700; font-size:14px;}
+.chev{margin-left:auto; color:var(--ink2); font-size:12px; transition:.2s;}
+.attack[open] .chev{transform:rotate(180deg);}
+.adetail{padding:0 14px 12px; font-size:13.5px;}
+.adetail .row{display:flex; gap:8px; margin:4px 0;}
+.adetail .k{font-weight:700; flex-shrink:0; width:4.5em; font-size:12.5px;}
+.adetail .k.atk{color:var(--enji);} .adetail .k.def{color:#2E7D5B;}
+.mnemonic{background:var(--sumi); color:var(--kinari); border-radius:10px; padding:14px 16px; margin:16px 0;}
+.mnemonic .ttl{font-size:12px; letter-spacing:.15em; color:var(--enji-soft); margin-bottom:8px;}
+.mnemonic .big{font-family:"Hiragino Mincho ProN","Noto Serif JP",serif; font-size:16px; line-height:1.95;}
+.mnemonic .big .u{border-bottom:2px solid var(--shu); padding-bottom:1px;}
+.recall{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:14px 0;}
+.recall .q{font-weight:600; font-size:14.5px;}
+.hidden-a{margin-top:8px; background:#FBF3F0; border:1.5px dashed var(--shu); border-radius:7px; padding:0 12px; max-height:0; overflow:hidden; transition:max-height .3s ease, padding .3s ease;}
+.hidden-a.open{max-height:260px; padding:10px 12px;}
+.hidden-a .lbl{font-size:11px; font-weight:700; color:var(--shu); letter-spacing:.08em;}
+.recall .btn{margin-top:9px; font-size:12.5px; padding:6px 14px;}
+.quiz{background:var(--card); border:1px solid var(--line); border-top:4px solid var(--enji); border-radius:8px; padding:15px 16px; margin:16px 0;}
+.quiz .qh{font-size:12px; letter-spacing:.12em; color:var(--enji); font-weight:700; margin-bottom:8px;}
+.quiz .qtext{font-weight:600; font-size:15px; margin-bottom:10px;}
+.opt{display:block; width:100%; text-align:left; font-family:inherit; font-size:14px; border:1.5px solid var(--line); background:var(--kinari); border-radius:7px; padding:10px 13px; margin:7px 0; cursor:pointer; transition:.12s; color:var(--sumi);}
+.opt:hover{border-color:var(--ai-soft);}
+.opt.correct{border-color:#2E7D5B; background:#E8F5EE;}
+.opt.wrong{border-color:var(--shu); background:#FBECE8;}
+.opt:disabled{cursor:default;}
+.feedback{margin-top:8px; font-size:13px; padding:9px 12px; border-radius:7px; display:none;}
+.feedback.show{display:block;}
+.feedback.ok{background:#E8F5EE; color:#1E5C40;} .feedback.ng{background:#FBECE8; color:#9E2B36;}
+.nav-back{display:inline-block; margin:16px 0 0; font-size:13px; color:var(--ai); text-decoration:none;}
+.nav-back:hover{text-decoration:underline;}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <label class="rubytoggle"><input type="checkbox" id="rubyChk"><span>ふりがな</span></label>
+    <div class="eyebrow">サーティファイ2級 セキュリティ</div>
+    <h1>公開鍵と<ruby>署名<rt>しょめい</rt></ruby>の向き<span class="en">CRYPTOGRAPHY ／ PUBLIC KEY & SIGNATURE</span></h1>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="lead">
+セキュリティで間違えやすいのが「どの鍵で何をするか」。暗号化と署名では、使う鍵の向きが逆になる。目安は<b>「暗号化=相手の公開鍵/署名=自分の秘密鍵」</b>。下の図で動かして確かめられる。
+</div>
+
+<!-- signature: 鍵の向きアニメ -->
+<h2><span class="idx">図解</span>鍵はどっち向き?</h2>
+<p class="sec-sub">「暗号化」と「署名」を切り替えて、どちらの誰の鍵を使うか見てみよう。AさんがBさんへ送る場面。</p>
+<div class="keydemo">
+  <div class="modetab">
+    <button id="mEnc" class="on">🔒 暗号化(秘密を隠す)</button>
+    <button id="mSig">✍ 署名(本人だと示す)</button>
+  </div>
+  <div class="kstage">
+    <div class="actor a"><div class="avatar">A</div><div class="nm">Aさん</div><div class="role" id="roleA">送信者</div></div>
+    <div class="actor b"><div class="avatar">B</div><div class="nm">Bさん</div><div class="role" id="roleB">受信者</div></div>
+    <div class="travel" id="travel"><span class="msg-lock" id="msgIcon">📄</span></div>
+  </div>
+  <div class="env-caption" id="kcap">「① かける」を押すと、Aさんが鍵をかけて送るよ。</div>
+  <div class="kctl">
+    <button class="btn primary" id="btnLock">① かける</button>
+    <button class="btn" id="btnSend">② 送る</button>
+    <button class="btn" id="btnOpen">③ あける</button>
+    <button class="btn" id="btnR">リセット</button>
+  </div>
+</div>
+
+<!-- 暗号方式の比較 -->
+<h2><span class="idx">比較</span>共通鍵と公開鍵</h2>
+<p class="sec-sub">2つの暗号方式。鍵の数と速さの違いが問われる。</p>
+<table class="cmp">
+  <tr><th></th><th><ruby>共通鍵暗号<rt>きょうつうかぎ</rt></ruby></th><th><ruby>公開鍵暗号<rt>こうかいかぎ</rt></ruby></th></tr>
+  <tr><td class="rowh">鍵</td><td>暗号化も復号も<b>同じ鍵</b></td><td>公開鍵と秘密鍵の<b>ペア</b></td></tr>
+  <tr><td class="rowh">速さ</td><td>速い</td><td>遅い</td></tr>
+  <tr><td class="rowh">課題</td><td>鍵をどう安全に渡すか</td><td>計算が重い</td></tr>
+  <tr><td class="rowh">鍵の数<br>(n人)</td><td>n(n−1)/2 個</td><td>2n 個</td></tr>
+  <tr><td class="rowh">代表</td><td>AES</td><td>RSA</td></tr>
+</table>
+<div class="lead" style="border-left-color:var(--gold);"><b style="color:var(--gold)">ハイブリッド方式:</b> 速い共通鍵で本文を暗号化し、その共通鍵だけを公開鍵で安全に相手へ渡す。TLS(https)はこの仕組み。両方の長所どり。</div>
+
+<!-- 攻撃と対策 -->
+<h2><span class="idx">詳細</span>攻撃と対策(ペアで覚える)</h2>
+<p class="sec-sub">タップで手口と対策が出る。攻撃名だけでなく「対策とセット」で問われる。</p>
+<details class="attack"><summary><span class="atag">攻撃</span><span class="aname">SQLインジェクション</span><span class="chev">▼</span></summary>
+  <div class="adetail"><div class="row"><span class="k atk">手口</span><span>入力欄にSQL文の断片を打ち込み、データベースを不正操作する。</span></div>
+  <div class="row"><span class="k def">対策</span><span>プレースホルダ(バインド機構)で入力を値として扱う。入力値の検証。</span></div></div>
+</details>
+<details class="attack"><summary><span class="atag">攻撃</span><span class="aname">クロスサイトスクリプティング(XSS)</span><span class="chev">▼</span></summary>
+  <div class="adetail"><div class="row"><span class="k atk">手口</span><span>Webページに悪意あるスクリプトを埋め込み、閲覧者のブラウザで実行させる。</span></div>
+  <div class="row"><span class="k def">対策</span><span>出力時のエスケープ処理(サニタイジング)。</span></div></div>
+</details>
+<details class="attack"><summary><span class="atag">攻撃</span><span class="aname">クロスサイトリクエストフォージェリ(CSRF)</span><span class="chev">▼</span></summary>
+  <div class="adetail"><div class="row"><span class="k atk">手口</span><span>ログイン済みの利用者に、意図しないリクエストを勝手に送らせる。</span></div>
+  <div class="row"><span class="k def">対策</span><span>トークンの照合、重要操作前の再認証。</span></div></div>
+</details>
+<details class="attack"><summary><span class="atag">攻撃</span><span class="aname">フィッシング</span><span class="chev">▼</span></summary>
+  <div class="adetail"><div class="row"><span class="k atk">手口</span><span>本物そっくりの偽サイトやメールで、ID・パスワードをだまし取る。</span></div>
+  <div class="row"><span class="k def">対策</span><span>URLの確認、多要素認証、送信ドメイン認証。</span></div></div>
+</details>
+
+<div class="mnemonic">
+  <div class="ttl">鍵の向きの目安</div>
+  <div class="big"><ruby>暗号化<rt>あんごうか</rt></ruby>は<span class="u">相手の公開鍵</span> ／ <ruby>署名<rt>しょめい</rt></ruby>は<span class="u">自分の秘密鍵</span></div>
+</div>
+
+<!-- 隠す→開く -->
+<h2><span class="idx">確認</span>思い出せる?</h2>
+<div class="recall">
+  <div class="q">Q. AさんがBさんに「これは確かに自分が送った」と証明したい(署名)。どの鍵を使う?</div>
+  <div class="hidden-a" id="ha1">
+    <span class="lbl">こたえ</span><br>
+    <b>Aさん自身の秘密鍵</b>で署名する。受け取ったBさんは<b>Aさんの公開鍵</b>で検証する。秘密鍵はA本人しか持たないので「Aが送った」と証明できる。効果は本人確認＋改ざん検知＋否認防止。※暗号化(秘密を隠す)とは鍵の向きが逆なので注意。
+  </div>
+  <button class="btn reveal-btn" data-target="ha1">こたえを見る</button>
+</div>
+
+<!-- クイズ -->
+<h2><span class="idx">クイズ</span>その場で1問</h2>
+<div class="quiz" data-answer="2">
+  <div class="qh">MINI QUIZ ─ 1問だけ</div>
+  <div class="qtext">AさんがBさんだけに読める秘密のメールを送りたい(暗号化)。Aさんはどの鍵で暗号化する?</div>
+  <button class="opt" data-i="0">Aさん自身の秘密鍵</button>
+  <button class="opt" data-i="1">Aさん自身の公開鍵</button>
+  <button class="opt" data-i="2">Bさんの公開鍵</button>
+  <div class="feedback"></div>
+</div>
+
+
+<a class="nav-back" href="index.html">← 分野の一覧へ戻る</a>
+</div>
+
+<script>
+(function(){
+  document.getElementById('rubyChk').addEventListener('change',function(e){
+    document.body.classList.toggle('ruby-on', e.target.checked);
+  });
+
+  // 鍵の向きアニメ
+  var mode='enc'; // enc / sig
+  var step=0;
+  var travel=document.getElementById('travel'), icon=document.getElementById('msgIcon'), cap=document.getElementById('kcap');
+  var scripts={
+    enc:{
+      lock:'Aさんが<span class="kk">Bさんの公開鍵</span>で<b>かけた</b>。これでBさんの秘密鍵でしか開けない。',
+      send:'ネットワークを通って送信中…。途中でぬすまれても、鍵がないので読めない。',
+      open:'Bさんが<span class="kk">自分の秘密鍵</span>で<b>あけた</b>。中身を読めた! → 暗号化=相手(B)の公開鍵。',
+      icon:'🔒'
+    },
+    sig:{
+      lock:'Aさんが<span class="kk">自分の秘密鍵</span>で<b>署名した</b>。本人しか作れない印。',
+      send:'署名つきのデータが送信中…。',
+      open:'Bさんが<span class="kk">Aさんの公開鍵</span>で<b>検証した</b>。確かにA本人だと確認! → 署名=自分(A)の秘密鍵。',
+      icon:'✍'
+    }
+  };
+  function reset(){
+    step=0; travel.style.left='110px'; icon.textContent='📄';
+    cap.innerHTML='「① かける」を押すと、Aさんが鍵をかけて送るよ。';
+  }
+  function setMode(m){
+    mode=m;
+    document.getElementById('mEnc').classList.toggle('on',m==='enc');
+    document.getElementById('mSig').classList.toggle('on',m==='sig');
+    document.getElementById('roleA').textContent='送信者';
+    document.getElementById('roleB').textContent='受信者';
+    reset();
+  }
+  document.getElementById('mEnc').addEventListener('click',function(){setMode('enc');});
+  document.getElementById('mSig').addEventListener('click',function(){setMode('sig');});
+  document.getElementById('btnLock').addEventListener('click',function(){
+    if(step!==0){return;}
+    icon.textContent=scripts[mode].icon; cap.innerHTML=scripts[mode].lock; step=1;
+  });
+  document.getElementById('btnSend').addEventListener('click',function(){
+    if(step!==1){cap.innerHTML='先に「① かける」を押してね。'; return;}
+    travel.style.left='calc(100% - 200px)'; cap.innerHTML=scripts[mode].send; step=2;
+  });
+  document.getElementById('btnOpen').addEventListener('click',function(){
+    if(step!==2){cap.innerHTML='先に「② 送る」を押してね。'; return;}
+    icon.textContent='📄'; cap.innerHTML=scripts[mode].open; step=3;
+  });
+  document.getElementById('btnR').addEventListener('click',reset);
+
+  // 隠す→開く
+  document.querySelectorAll('.reveal-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.getElementById(b.dataset.target).classList.add('open'); b.style.display='none';
+    });
+  });
+
+  // クイズ
+  document.querySelectorAll('.quiz').forEach(function(q){
+    var ans=parseInt(q.dataset.answer,10), fb=q.querySelector('.feedback');
+    q.querySelectorAll('.opt').forEach(function(o){
+      o.addEventListener('click',function(){
+        var i=parseInt(o.dataset.i,10);
+        q.querySelectorAll('.opt').forEach(function(x){x.disabled=true;});
+        if(i===ans){o.classList.add('correct'); fb.className='feedback show ok'; fb.textContent='正解! 秘密を隠す暗号化は「相手(B)の公開鍵」。Bの秘密鍵でしか開けない。';}
+        else{o.classList.add('wrong'); q.querySelector('.opt[data-i="'+ans+'"]').classList.add('correct'); fb.className='feedback show ng'; fb.textContent='惜しい。暗号化は相手の公開鍵。Bさんの公開鍵でかければ、Bさんの秘密鍵でしか開けない。';}
+      });
+    });
+  });
+
+})();
+</script>
+</body>
+</html>

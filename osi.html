@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSI参照モデル ── サーティファイ2級 対策</title>
+<style>
+:root{
+  --sumi:#1B2A3A;        /* 墨(基調・文字) */
+  --ai:#24405C;          /* 藍 */
+  --ai-soft:#3A5A7D;
+  --kinari:#F7F4EC;      /* 生成り(地) */
+  --card:#FFFFFF;
+  --enji:#9E2B36;        /* 臙脂(構造・見出し) */
+  --enji-soft:#C6717A;
+  --shu:#E24A2B;         /* 朱(最重要の一点だけ) */
+  --line:#D8D2C4;
+  --ink2:#5A6B7D;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+body{
+  margin:0; color:var(--sumi); background:var(--kinari);
+  font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;
+  font-size:15px; line-height:1.8;
+}
+.wrap{max-width:720px; margin:0 auto; padding:0 16px 72px;}
+
+/* ヘッダ */
+header{background:var(--sumi); color:var(--kinari); padding:20px 16px 16px; position:relative;}
+header .inner{max-width:720px; margin:0 auto;}
+.eyebrow{font-size:11px; letter-spacing:.28em; color:var(--enji-soft); margin-bottom:6px;}
+header h1{
+  margin:0; font-family:"Hiragino Mincho ProN","Noto Serif JP",serif;
+  font-size:26px; font-weight:600; letter-spacing:.02em;
+}
+header h1 .en{display:block; font-size:12px; letter-spacing:.24em; color:#9FB0C4; font-family:sans-serif; font-weight:400; margin-top:4px;}
+.rubytoggle{position:absolute; top:16px; right:14px; display:flex; align-items:center; gap:6px; font-size:11px; color:#9FB0C4; cursor:pointer; user-select:none;}
+.rubytoggle input{width:32px; height:18px; accent-color:var(--enji-soft);}
+ruby rt{font-size:.55em; color:var(--enji); font-weight:400;}
+body:not(.ruby-on) ruby rt{visibility:hidden;}
+
+/* リード文 */
+.lead{background:var(--card); border:1px solid var(--line); border-left:4px solid var(--enji); border-radius:0 8px 8px 0; padding:12px 16px; margin:18px 0; font-size:14px;}
+.lead b{color:var(--enji);}
+
+/* セクション見出し */
+h2{
+  font-family:"Hiragino Mincho ProN","Noto Serif JP",serif;
+  font-size:19px; font-weight:600; color:var(--sumi);
+  margin:30px 0 4px; display:flex; align-items:baseline; gap:10px;
+}
+h2 .idx{font-family:sans-serif; font-size:12px; color:var(--enji); letter-spacing:.1em; border:1px solid var(--enji); border-radius:3px; padding:1px 7px; flex-shrink:0;}
+h2 + .sec-sub{font-size:12.5px; color:var(--ink2); margin:0 0 10px;}
+
+/* 封筒アニメ(signature) */
+.envelope-demo{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin:8px 0 6px;}
+.stage{position:relative; height:250px; background:linear-gradient(180deg,#EEF2F6,#E4EAF0); border-radius:8px; overflow:hidden; display:flex; align-items:center; justify-content:center;}
+.side-label{position:absolute; top:8px; font-size:11px; font-weight:700; letter-spacing:.1em; color:var(--ai);}
+.side-label.l{left:12px;} .side-label.r{right:12px;}
+/* 同心カプセル: 核を中心に、外側へヘッダ帯が巻かれる */
+.capsule{display:flex; align-items:center; justify-content:center;}
+.shell{
+  display:flex; align-items:center; border-radius:8px; padding:7px;
+  transition:all .45s cubic-bezier(.4,0,.2,1);
+}
+.shell > .tag{
+  color:#fff; font-weight:700; white-space:nowrap; letter-spacing:.02em;
+  font-size:10px; writing-mode:vertical-rl; text-orientation:upright;
+  max-height:0; overflow:hidden; opacity:0; padding:0;
+  transition:max-height .45s ease, opacity .3s ease, padding .3s ease;
+}
+.shell:not(.show){padding:0; background:transparent !important;}
+.shell.show{padding:6px;}
+.shell.show > .tag{max-height:120px; opacity:1; padding-right:5px;}
+.core{
+  background:var(--shu); color:#fff; font-weight:700; font-size:12px;
+  padding:14px 16px; border-radius:6px; white-space:nowrap; box-shadow:0 1px 4px rgba(0,0,0,.15);
+}
+.env-caption{text-align:center; font-size:12.5px; color:var(--ink2); margin-top:12px; min-height:2.6em;}
+.env-caption b{color:var(--enji);}
+.btn{
+  font-family:inherit; font-size:13px; font-weight:600; cursor:pointer;
+  border:1.5px solid var(--ai); background:var(--card); color:var(--ai);
+  border-radius:7px; padding:8px 16px; transition:.15s;
+}
+.btn:hover{background:var(--ai); color:#fff;}
+.btn.primary{background:var(--ai); color:#fff;}
+.btn.primary:hover{background:var(--sumi); border-color:var(--sumi);}
+.env-caption{text-align:center; font-size:12.5px; color:var(--ink2); margin-top:10px; min-height:2.6em;}
+.env-caption b{color:var(--enji);}
+
+/* 7層の詳細(タップ展開) */
+.layers{margin:6px 0;}
+.layer{
+  border:1px solid var(--line); border-radius:8px; margin:7px 0; overflow:hidden;
+  background:var(--card); transition:.15s;
+}
+.layer summary{
+  list-style:none; cursor:pointer; padding:11px 14px; display:flex; align-items:center; gap:12px;
+}
+.layer summary::-webkit-details-marker{display:none;}
+.lnum{
+  font-family:"Hiragino Mincho ProN","Noto Serif JP",serif; font-weight:700;
+  font-size:17px; color:#fff; background:var(--ai); border-radius:6px;
+  width:30px; height:30px; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.layer[open] .lnum{background:var(--enji);}
+.lname{font-weight:700; font-size:15px;}
+.lname .sub{display:block; font-size:11px; color:var(--ink2); font-weight:400; letter-spacing:.05em;}
+.chev{margin-left:auto; color:var(--ink2); font-size:12px; transition:.2s;}
+.layer[open] .chev{transform:rotate(180deg);}
+.ldetail{padding:0 14px 13px 56px; font-size:13.5px;}
+.ldetail .row{display:flex; gap:8px; margin:5px 0;}
+.ldetail .k{color:var(--enji); font-weight:700; flex-shrink:0; width:5.5em; font-size:12.5px;}
+.pill{display:inline-block; background:#EDF1F5; color:var(--ai); border-radius:4px; padding:1px 8px; font-size:12px; margin:2px 4px 2px 0; font-weight:600;}
+
+/* 覚え方 */
+.mnemonic{background:var(--sumi); color:var(--kinari); border-radius:10px; padding:14px 16px; margin:16px 0;}
+.mnemonic .ttl{font-size:12px; letter-spacing:.15em; color:var(--enji-soft); margin-bottom:6px;}
+.mnemonic .phrase{font-family:"Hiragino Mincho ProN","Noto Serif JP",serif; font-size:22px; line-height:1.9; letter-spacing:.18em; color:#fff;}
+
+/* 隠す→開く */
+.recall{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:14px 0;}
+.recall .q{font-weight:600; font-size:14.5px;}
+.hidden-a{
+  margin-top:8px; background:#FBF3F0; border:1.5px dashed var(--shu); border-radius:7px;
+  padding:0 12px; max-height:0; overflow:hidden; transition:max-height .3s ease, padding .3s ease;
+}
+.hidden-a.open{max-height:220px; padding:10px 12px;}
+.hidden-a .lbl{font-size:11px; font-weight:700; color:var(--shu); letter-spacing:.08em;}
+.recall .btn{margin-top:9px; font-size:12.5px; padding:6px 14px;}
+
+/* クイズ */
+.quiz{background:var(--card); border:1px solid var(--line); border-top:4px solid var(--enji); border-radius:8px; padding:15px 16px; margin:16px 0;}
+.quiz .qh{font-size:12px; letter-spacing:.12em; color:var(--enji); font-weight:700; margin-bottom:8px;}
+.quiz .qtext{font-weight:600; font-size:15px; margin-bottom:10px;}
+.opt{
+  display:block; width:100%; text-align:left; font-family:inherit; font-size:14px;
+  border:1.5px solid var(--line); background:var(--kinari); border-radius:7px;
+  padding:10px 13px; margin:7px 0; cursor:pointer; transition:.12s; color:var(--sumi);
+}
+.opt:hover{border-color:var(--ai-soft);}
+.opt.correct{border-color:#2E7D5B; background:#E8F5EE;}
+.opt.wrong{border-color:var(--shu); background:#FBECE8;}
+.opt:disabled{cursor:default;}
+.feedback{margin-top:8px; font-size:13px; padding:9px 12px; border-radius:7px; display:none;}
+.feedback.show{display:block;}
+.feedback.ok{background:#E8F5EE; color:#1E5C40;}
+.feedback.ng{background:#FBECE8; color:#9E2B36;}
+
+/* 進捗フッタ */
+
+.nav-back{display:inline-block; margin:16px 0 0; font-size:13px; color:var(--ai); text-decoration:none;}
+.nav-back:hover{text-decoration:underline;}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <label class="rubytoggle"><input type="checkbox" id="rubyChk"><span>ふりがな</span></label>
+    <div class="eyebrow">サーティファイ2級 ネットワーク</div>
+    <h1><ruby>OSI<rt>オーエスアイ</rt></ruby>参照モデル<span class="en">OSI REFERENCE MODEL ／ 7 LAYERS</span></h1>
+  </div>
+</header>
+
+<div class="wrap">
+
+<div class="lead">
+OSIは「ネットワークの通信を <b>7つの階層</b>に分けて考える地図」。丸暗記だと解けないが、<b>データが層ごとに"包まれて"送られ、相手側で"開かれる"</b>という一枚の絵が入れば、問題は一気に読める。まずその動きを見てみよう。
+</div>
+
+<!-- signature: カプセル化アニメ -->
+<h2><span class="idx">図解</span>データはどう運ばれる?</h2>
+<p class="sec-sub">送信側で上から下へ「ヘッダで包む」、受信側で下から上へ「開ける」。これがOSIの背骨=カプセル化。</p>
+<div class="envelope-demo">
+  <div class="stage" id="stage">
+    <span class="side-label l">送信 ▶ 包む</span>
+    <span class="side-label r">受信 ◀ 開く</span>
+    <div class="capsule">
+      <div class="shell" data-l="2" style="background:#1B2A3A;"><span class="tag">データリンク層</span>
+        <div class="shell" data-l="3" style="background:#24405C;"><span class="tag">ネットワーク層</span>
+          <div class="shell" data-l="4" style="background:#2F5070;"><span class="tag">トランスポート層</span>
+            <div class="shell" data-l="7" style="background:#3A5A7D;"><span class="tag">応用層</span>
+              <div class="core">データ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="envctl">
+    <button class="btn primary" id="btnWrap">① 包む(送信)</button>
+    <button class="btn" id="btnUnwrap">② 開く(受信)</button>
+    <button class="btn" id="btnReset">リセット</button>
+  </div>
+  <div class="env-caption" id="envCap">ボタンを押すと、データが層ごとに<b>ヘッダで包まれて</b>いくよ。</div>
+</div>
+
+<!-- 7層タップ詳細 -->
+<h2><span class="idx">詳細</span>7つの層をタップで見る</h2>
+<p class="sec-sub">各層を開くと「何をする層か・代表機器・キーワード」が出る。上が第7層(人に近い)、下が第1層(物理に近い)。</p>
+<div class="layers" id="layers">
+  <details class="layer"><summary><span class="lnum">7</span><span class="lname"><ruby>応用層<rt>おうようそう</rt></ruby><span class="sub">アプリケーション層</span></span><span class="chev">▼</span></summary>
+    <div class="ldetail">
+      <div class="row"><span class="k">役割</span><span>人が使うアプリと通信の橋渡し。メールやWebの"サービス"そのもの。</span></div>
+      <div class="row"><span class="k">キーワード</span><span><span class="pill">HTTP</span><span class="pill">SMTP</span><span class="pill">DNS</span><span class="pill">FTP</span></span></div>
+    </div>
+  </details>
+  <details class="layer"><summary><span class="lnum">6</span><span class="lname"><ruby>表現層<rt>ひょうげんそう</rt></ruby><span class="sub">プレゼンテーション層</span></span><span class="chev">▼</span></summary>
+    <div class="ldetail">
+      <div class="row"><span class="k">役割</span><span>データの"見た目"の変換。文字コード・暗号化・圧縮など、形式をそろえる。</span></div>
+      <div class="row"><span class="k">キーワード</span><span><span class="pill">文字コード</span><span class="pill">暗号化</span><span class="pill">圧縮</span></span></div>
+    </div>
+  </details>
+  <details class="layer"><summary><span class="lnum">5</span><span class="lname">セッション層<span class="sub">セッション層</span></span><span class="chev">▼</span></summary>
+    <div class="ldetail">
+      <div class="row"><span class="k">役割</span><span>通信の"始まりと終わり"の管理。会話のセッションを開き、保ち、閉じる。</span></div>
+      <div class="row"><span class="k">キーワード</span><span><span class="pill">セッション確立</span><span class="pill">同期</span></span></div>
+    </div>
+  </details>
+  <details class="layer"><summary><span class="lnum">4</span><span class="lname">トランスポート層<span class="sub">トランスポート層</span></span><span class="chev">▼</span></summary>
+    <div class="ldetail">
+      <div class="row"><span class="k">役割</span><span>データを"確実に/速く"届ける担当。再送や順序制御で信頼性を作る。</span></div>
+      <div class="row"><span class="k">キーワード</span><span><span class="pill">TCP</span><span class="pill">UDP</span><span class="pill">ポート番号</span></span></div>
+    </div>
+  </details>
+  <details class="layer"><summary><span class="lnum">3</span><span class="lname">ネットワーク層<span class="sub">ネットワーク層</span></span><span class="chev">▼</span></summary>
+    <div class="ldetail">
+      <div class="row"><span class="k">役割</span><span>離れた相手までの"道順"を決める。IPアドレスで宛先を指定し中継する。</span></div>
+      <div class="row"><span class="k">代表機器</span><span><span class="pill">ルータ</span><span class="pill">L3スイッチ</span></span></div>
+      <div class="row"><span class="k">キーワード</span><span><span class="pill">IPアドレス</span><span class="pill">ルーティング</span></span></div>
+    </div>
+  </details>
+  <details class="layer"><summary><span class="lnum">2</span><span class="lname">データリンク層<span class="sub">データリンク層</span></span><span class="chev">▼</span></summary>
+    <div class="ldetail">
+      <div class="row"><span class="k">役割</span><span>となり合う機器どうしの通信。MACアドレスで同じネットワーク内を届ける。</span></div>
+      <div class="row"><span class="k">代表機器</span><span><span class="pill">スイッチ(L2)</span><span class="pill">ブリッジ</span></span></div>
+      <div class="row"><span class="k">キーワード</span><span><span class="pill">MACアドレス</span><span class="pill">フレーム</span></span></div>
+    </div>
+  </details>
+  <details class="layer"><summary><span class="lnum">1</span><span class="lname"><ruby>物理層<rt>ぶつりそう</rt></ruby><span class="sub">物理層</span></span><span class="chev">▼</span></summary>
+    <div class="ldetail">
+      <div class="row"><span class="k">役割</span><span>0と1の信号を、電気・光・電波として実際に流す一番下の層。</span></div>
+      <div class="row"><span class="k">代表機器</span><span><span class="pill">リピータ</span><span class="pill">ハブ</span><span class="pill">ケーブル</span></span></div>
+      <div class="row"><span class="k">キーワード</span><span><span class="pill">ビット</span><span class="pill">信号</span></span></div>
+    </div>
+  </details>
+</div>
+
+<div class="mnemonic">
+  <div class="ttl">覚え方 ── 第7層から第1層へ</div>
+  <div class="phrase">アプセトネデブ</div>
+</div>
+
+<!-- 隠す→開く -->
+<h2><span class="idx">確認</span>思い出せる?</h2>
+<div class="recall">
+  <div class="q">Q. ルータは第何層の機器? また、スイッチ(L2)は第何層?</div>
+  <div class="hidden-a" id="ha1">
+    <span class="lbl">こたえ</span><br>
+    ルータ=<b>第3層(ネットワーク層)</b>。IPアドレスで道順を決めるから。スイッチ(L2)=<b>第2層(データリンク層)</b>。MACアドレスでとなりに届けるから。「層と機器の対応」はよく問われる。
+  </div>
+  <button class="btn reveal-btn" data-target="ha1">こたえを見る</button>
+</div>
+
+<!-- ミニクイズ -->
+<h2><span class="idx">クイズ</span>その場で1問</h2>
+<div class="quiz" data-answer="1">
+  <div class="qh">MINI QUIZ ─ 1問だけ</div>
+  <div class="qtext">「IPアドレスを見て、離れた相手までの道順を決める」のは第何層?</div>
+  <button class="opt" data-i="0">第2層(データリンク層)</button>
+  <button class="opt" data-i="1">第3層(ネットワーク層)</button>
+  <button class="opt" data-i="2">第4層(トランスポート層)</button>
+  <div class="feedback"></div>
+</div>
+
+
+<a class="nav-back" href="index.html">← 分野の一覧へ戻る</a>
+</div>
+
+<script>
+(function(){
+  // ふりがな
+  document.getElementById('rubyChk').addEventListener('change',function(e){
+    document.body.classList.toggle('ruby-on', e.target.checked);
+  });
+
+  // 封筒アニメ(同心カプセル: 内側L7から外側L2へ包む)
+  var order=[7,4,3,2]; // 包む順(内→外)
+  var wrapped=0;
+  var caps={
+    wrap:['<b>応用層で包んだ。</b>アプリのデータにヘッダが付いた(一番内側)。',
+          '<b>トランスポート層で包んだ。</b>その外側にポート番号などが付いた。',
+          '<b>ネットワーク層で包んだ。</b>さらに外側にIPアドレス(宛先)が付いた。',
+          '<b>データリンク層で包んだ。</b>一番外にMACアドレスが付き、送信準備完了。'],
+    unwrap:['<b>データリンク層を開いた。</b>となりの機器がMACを確認して外した。',
+            '<b>ネットワーク層を開いた。</b>IPで宛先を確認して外した。',
+            '<b>トランスポート層を開いた。</b>順序や誤りをチェックして外した。',
+            '<b>応用層まで開いた。</b>アプリが元のデータを受け取った!']
+  };
+  var stage=document.getElementById('stage'), cap=document.getElementById('envCap');
+  function shell(n){return stage.querySelector('.shell[data-l="'+n+'"]');}
+  document.getElementById('btnWrap').addEventListener('click',function(){
+    if(wrapped>=order.length){cap.innerHTML='もう全部包んだよ。「開く」か「リセット」を押してね。'; return;}
+    shell(order[wrapped]).classList.add('show');
+    cap.innerHTML=caps.wrap[wrapped];
+    wrapped++;
+  });
+  document.getElementById('btnUnwrap').addEventListener('click',function(){
+    if(wrapped<=0){cap.innerHTML='まだ包んでいないよ。先に「包む」を押してね。'; return;}
+    wrapped--;
+    shell(order[wrapped]).classList.remove('show');
+    cap.innerHTML=caps.unwrap[order.length-1-wrapped];
+  });
+  document.getElementById('btnReset').addEventListener('click',function(){
+    wrapped=0;
+    stage.querySelectorAll('.shell').forEach(function(s){s.classList.remove('show');});
+    cap.innerHTML='ボタンを押すと、データが層ごとに<b>ヘッダで包まれて</b>いくよ(内側→外側)。';
+  });
+
+  // 隠す→開く
+  document.querySelectorAll('.reveal-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=document.getElementById(b.dataset.target);
+      t.classList.add('open'); b.style.display='none';
+    });
+  });
+
+  // クイズ
+  document.querySelectorAll('.quiz').forEach(function(q){
+    var ans=parseInt(q.dataset.answer,10);
+    var fb=q.querySelector('.feedback');
+    q.querySelectorAll('.opt').forEach(function(o){
+      o.addEventListener('click',function(){
+        var i=parseInt(o.dataset.i,10);
+        q.querySelectorAll('.opt').forEach(function(x){x.disabled=true;});
+        if(i===ans){o.classList.add('correct'); fb.className='feedback show ok'; fb.textContent='正解! ルータが道順を決める=第3層ネットワーク層。';}
+        else{o.classList.add('wrong'); q.querySelector('.opt[data-i="'+ans+'"]').classList.add('correct');
+             fb.className='feedback show ng'; fb.textContent='惜しい。正解は第3層。IPアドレス→道順→ネットワーク層、と結びつけよう。';}
+      });
+    });
+  });
+
+  // 完了
+
+})();
+</script>
+</body>
+</html>

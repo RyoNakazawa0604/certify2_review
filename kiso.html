@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>基礎理論(基数変換・2の補数) ── サーティファイ2級 対策</title>
+<style>
+:root{
+  --sumi:#1B2A3A; --ai:#24405C; --ai-soft:#3A5A7D; --kinari:#F7F4EC; --card:#FFFFFF;
+  --enji:#9E2B36; --enji-soft:#C6717A; --shu:#E24A2B; --line:#D8D2C4; --ink2:#5A6B7D;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+body{margin:0; color:var(--sumi); background:var(--kinari); font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif; font-size:15px; line-height:1.8;}
+.wrap{max-width:720px; margin:0 auto; padding:0 16px 72px;}
+header{background:var(--sumi); color:var(--kinari); padding:20px 16px 16px; position:relative;}
+header .inner{max-width:720px; margin:0 auto;}
+.eyebrow{font-size:11px; letter-spacing:.28em; color:var(--enji-soft); margin-bottom:6px;}
+header h1{margin:0; font-family:"Hiragino Mincho ProN","Noto Serif JP",serif; font-size:24px; font-weight:600; letter-spacing:.02em;}
+header h1 .en{display:block; font-size:12px; letter-spacing:.24em; color:#9FB0C4; font-family:sans-serif; font-weight:400; margin-top:4px;}
+.rubytoggle{position:absolute; top:16px; right:14px; display:flex; align-items:center; gap:6px; font-size:11px; color:#9FB0C4; cursor:pointer; user-select:none;}
+.rubytoggle input{width:32px; height:18px; accent-color:var(--enji-soft);}
+ruby rt{font-size:.55em; color:var(--enji); font-weight:400;}
+body:not(.ruby-on) ruby rt{visibility:hidden;}
+.lead{background:var(--card); border:1px solid var(--line); border-left:4px solid var(--enji); border-radius:0 8px 8px 0; padding:12px 16px; margin:18px 0; font-size:14px;}
+.lead b{color:var(--enji);}
+h2{font-family:"Hiragino Mincho ProN","Noto Serif JP",serif; font-size:19px; font-weight:600; color:var(--sumi); margin:30px 0 4px; display:flex; align-items:baseline; gap:10px;}
+h2 .idx{font-family:sans-serif; font-size:12px; color:var(--enji); letter-spacing:.1em; border:1px solid var(--enji); border-radius:3px; padding:1px 7px; flex-shrink:0;}
+h2 + .sec-sub{font-size:12.5px; color:var(--ink2); margin:0 0 10px;}
+.demo{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin:8px 0 6px;}
+/* 基数変換: 割り算ステップ */
+.divrows{font-family:"SFMono-Regular",Consolas,monospace; font-size:15px; min-height:150px;}
+.divrow{display:flex; align-items:center; gap:8px; padding:3px 0; opacity:0; transform:translateY(-6px); transition:.35s;}
+.divrow.show{opacity:1; transform:none;}
+.divrow .calc{color:var(--sumi);}
+.divrow .rem{color:var(--shu); font-weight:700; margin-left:auto;}
+.divrow .rem .lbl{font-size:11px; color:var(--ink2); font-weight:400; margin-right:4px; font-family:sans-serif;}
+.readout{margin-top:12px; padding:10px 12px; background:#F3F6FB; border:1.5px dashed var(--ai); border-radius:7px; text-align:center; font-family:monospace; font-size:16px; min-height:2.4em;}
+.readout .bin{color:var(--enji); font-weight:700; letter-spacing:.12em; font-size:19px;}
+.readout .arrow{color:var(--ink2); font-size:12px;}
+.ctl{display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; justify-content:center;}
+.btn{font-family:inherit; font-size:13px; font-weight:600; cursor:pointer; border:1.5px solid var(--ai); background:var(--card); color:var(--ai); border-radius:7px; padding:8px 16px; transition:.15s;}
+.btn:hover{background:var(--ai); color:#fff;}
+.btn.primary{background:var(--ai); color:#fff;} .btn.primary:hover{background:var(--sumi); border-color:var(--sumi);}
+.cap{text-align:center; font-size:12.5px; color:var(--ink2); margin-top:10px; min-height:2.6em;}
+.cap b{color:var(--enji);}
+/* 2の補数 */
+.bits{display:flex; gap:5px; justify-content:center; margin:14px 0;}
+.bit{width:34px; height:40px; border:1.5px solid var(--ai); border-radius:6px; display:flex; align-items:center; justify-content:center; font-family:monospace; font-size:19px; font-weight:700; background:var(--card); transition:.3s;}
+.bit.flip{background:var(--enji); color:#fff; border-color:var(--enji);}
+.bit.plus{background:var(--shu); color:#fff; border-color:var(--shu);}
+.step-label{text-align:center; font-size:13px; font-weight:700; color:var(--ai); margin:8px 0;}
+/* 表 */
+table.t{width:100%; border-collapse:collapse; margin:6px 0; font-size:13px; background:var(--card); border-radius:8px; overflow:hidden;}
+table.t th{background:var(--ai); color:#fff; padding:7px 9px; text-align:left; font-size:12.5px;}
+table.t td{border:1px solid var(--line); padding:7px 9px;}
+table.t td:first-child{font-weight:700; color:var(--ai);}
+.mnemonic{background:var(--sumi); color:var(--kinari); border-radius:10px; padding:14px 16px; margin:16px 0;}
+.mnemonic .ttl{font-size:12px; letter-spacing:.15em; color:var(--enji-soft); margin-bottom:8px;}
+.mnemonic .big{font-family:"Hiragino Mincho ProN","Noto Serif JP",serif; font-size:16px; line-height:1.9;}
+.mnemonic .big .u{border-bottom:2px solid var(--shu); padding-bottom:1px;}
+.recall{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:14px 0;}
+.recall .q{font-weight:600; font-size:14.5px;}
+.hidden-a{margin-top:8px; background:#FBF3F0; border:1.5px dashed var(--shu); border-radius:7px; padding:0 12px; max-height:0; overflow:hidden; transition:max-height .3s ease, padding .3s ease;}
+.hidden-a.open{max-height:240px; padding:10px 12px;}
+.hidden-a .lbl{font-size:11px; font-weight:700; color:var(--shu); letter-spacing:.08em;}
+.recall .btn{margin-top:9px; font-size:12.5px; padding:6px 14px;}
+.quiz{background:var(--card); border:1px solid var(--line); border-top:4px solid var(--enji); border-radius:8px; padding:15px 16px; margin:16px 0;}
+.quiz .qh{font-size:12px; letter-spacing:.12em; color:var(--enji); font-weight:700; margin-bottom:8px;}
+.quiz .qtext{font-weight:600; font-size:15px; margin-bottom:10px;}
+.opt{display:block; width:100%; text-align:left; font-family:inherit; font-size:14px; border:1.5px solid var(--line); background:var(--kinari); border-radius:7px; padding:10px 13px; margin:7px 0; cursor:pointer; transition:.12s; color:var(--sumi);}
+.opt:hover{border-color:var(--ai-soft);}
+.opt.correct{border-color:#2E7D5B; background:#E8F5EE;} .opt.wrong{border-color:var(--shu); background:#FBECE8;}
+.opt:disabled{cursor:default;}
+.feedback{margin-top:8px; font-size:13px; padding:9px 12px; border-radius:7px; display:none;}
+.feedback.show{display:block;} .feedback.ok{background:#E8F5EE; color:#1E5C40;} .feedback.ng{background:#FBECE8; color:#9E2B36;}
+.nav-back{display:inline-block; margin:16px 0 0; font-size:13px; color:var(--ai); text-decoration:none;}
+.nav-back:hover{text-decoration:underline;}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <label class="rubytoggle"><input type="checkbox" id="rubyChk"><span>ふりがな</span></label>
+    <div class="eyebrow">サーティファイ2級 基礎理論</div>
+    <h1>基数変換と2の<ruby>補数<rt>ほすう</rt></ruby><span class="en">RADIX CONVERSION & TWO'S COMPLEMENT</span></h1>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="lead">
+コンピュータは0と1だけの<b>2進数</b>で動く。10進数との行き来と、マイナスを表す<b>2の補数</b>は、どちらも<b>手順が決まっている</b>のが特徴。下で変換を1ステップずつ確認できる。
+</div>
+
+<!-- signature 1: 基数変換ステップ -->
+<h2><span class="idx">図解</span>10進 → 2進(割り算法)</h2>
+<p class="sec-sub">「2で割って余りをメモ」を繰り返し、余りを<b>下から上へ</b>読む。13を変換してみよう。</p>
+<div class="demo">
+  <div class="divrows" id="divrows">
+    <div class="divrow" data-i="0"><span class="calc">13 ÷ 2 = 6</span><span class="rem"><span class="lbl">余り</span>1</span></div>
+    <div class="divrow" data-i="1"><span class="calc">&nbsp;6 ÷ 2 = 3</span><span class="rem"><span class="lbl">余り</span>0</span></div>
+    <div class="divrow" data-i="2"><span class="calc">&nbsp;3 ÷ 2 = 1</span><span class="rem"><span class="lbl">余り</span>1</span></div>
+    <div class="divrow" data-i="3"><span class="calc">&nbsp;1 ÷ 2 = 0</span><span class="rem"><span class="lbl">余り</span>1</span></div>
+  </div>
+  <div class="readout" id="readout">ボタンを押すと1行ずつ計算するよ。</div>
+  <div class="ctl">
+    <button class="btn primary" id="btnStep">1ステップ進む</button>
+    <button class="btn" id="btnAll">最後まで</button>
+    <button class="btn" id="btnReset">リセット</button>
+  </div>
+  <div class="cap" id="cap">余りを<b>下から上へ</b>並べると2進数になる。</div>
+</div>
+<table class="t">
+  <tr><th>変換</th><th>やり方</th></tr>
+  <tr><td>10進→2進</td><td>2で割り、余りを下から読む</td></tr>
+  <tr><td>2進→16進</td><td>4桁ずつ区切る(1101 0110 → D6)</td></tr>
+  <tr><td>2進→10進</td><td>各桁に 1,2,4,8,16… を掛けて足す</td></tr>
+</table>
+
+<!-- signature 2: 2の補数 -->
+<h2><span class="idx">図解</span>マイナスの表し方(2の補数)</h2>
+<p class="sec-sub">−6 を8ビットで表す。手順は「その数の2進数 → <b>全部反転</b> → <b>+1</b>」。順番を逆にしないこと。</p>
+<div class="demo">
+  <div class="step-label" id="tcLabel">まず +6 を8ビットの2進数で書く</div>
+  <div class="bits" id="tcBits">
+    <div class="bit">0</div><div class="bit">0</div><div class="bit">0</div><div class="bit">0</div>
+    <div class="bit">0</div><div class="bit">1</div><div class="bit">1</div><div class="bit">0</div>
+  </div>
+  <div class="ctl">
+    <button class="btn primary" id="tcFlip">① 全部反転する</button>
+    <button class="btn" id="tcPlus">② +1 する</button>
+    <button class="btn" id="tcReset">リセット</button>
+  </div>
+  <div class="cap" id="tcCap">先頭ビットが1なら「マイナスの数」。だから読むときも先頭を最初に見る。</div>
+</div>
+
+<div class="mnemonic">
+  <div class="ttl">合言葉 ── 2の補数</div>
+  <div class="big"><span class="u">反転してから +1</span>。先頭ビットが1なら<span class="u">マイナス</span></div>
+</div>
+
+<!-- 隠す→開く -->
+<h2><span class="idx">確認</span>思い出せる?</h2>
+<div class="recall">
+  <div class="q">Q. 8ビットの2の補数 11111100 は、10進数でいくつ?</div>
+  <div class="hidden-a" id="ha1">
+    <span class="lbl">こたえ</span><br>
+    <b>−4</b>。先頭が1なのでマイナスと判定 → 反転すると 00000011 → +1 で 00000100 = 4 → 符号を付けて <b>−4</b>。読むときも「反転して+1」で元の大きさに戻す。
+  </div>
+  <button class="btn reveal-btn" data-target="ha1">こたえを見る</button>
+</div>
+
+<!-- クイズ -->
+<h2><span class="idx">クイズ</span>その場で1問</h2>
+<div class="quiz" data-answer="1">
+  <div class="qh">MINI QUIZ ─ 1問だけ</div>
+  <div class="qtext">10進数の 10 を2進数にすると?</div>
+  <button class="opt" data-i="0">1001</button>
+  <button class="opt" data-i="1">1010</button>
+  <button class="opt" data-i="2">1100</button>
+  <div class="feedback"></div>
+</div>
+
+
+<a class="nav-back" href="index.html">← 分野の一覧へ戻る</a>
+</div>
+
+<script>
+(function(){
+  document.getElementById('rubyChk').addEventListener('change',function(e){
+    document.body.classList.toggle('ruby-on', e.target.checked);
+  });
+
+  // 基数変換ステップ
+  var rows=[].slice.call(document.querySelectorAll('#divrows .divrow'));
+  var rems=['1','0','1','1']; // 上から: 13→の余り
+  var shown=0;
+  var readout=document.getElementById('readout'), cap=document.getElementById('cap');
+  function render(){
+    if(shown===0){readout.innerHTML='ボタンを押すと1行ずつ計算するよ。'; return;}
+    // 余りを下から上へ = rems[shown-1..0]
+    var bits=rems.slice(0,shown).reverse().join('');
+    var human = shown<4 ? '(計算中… 余りを下から読む)' : '';
+    readout.innerHTML='余りを下から上へ: <span class="bin">'+bits+'</span> <span class="arrow">'+human+'</span>';
+    if(shown===4) readout.innerHTML='13 <span class="arrow">=</span> <span class="bin">1101</span> <span class="arrow">(2進数)</span>';
+  }
+  document.getElementById('btnStep').addEventListener('click',function(){
+    if(shown>=rows.length) return;
+    rows[shown].classList.add('show'); shown++; render();
+    if(shown===4) cap.innerHTML='完成! <b>1101</b>。検算: 8+4+0+1 = 13。';
+  });
+  document.getElementById('btnAll').addEventListener('click',function(){
+    rows.forEach(function(r){r.classList.add('show');}); shown=4; render();
+    cap.innerHTML='完成! <b>1101</b>。検算: 8+4+0+1 = 13。';
+  });
+  document.getElementById('btnReset').addEventListener('click',function(){
+    rows.forEach(function(r){r.classList.remove('show');}); shown=0; render();
+    cap.innerHTML='余りを<b>下から上へ</b>並べると2進数になる。';
+  });
+
+  // 2の補数
+  var tcBits=[].slice.call(document.querySelectorAll('#tcBits .bit'));
+  var orig=[0,0,0,0,0,1,1,0]; // +6
+  var flipped=false, plused=false;
+  var tcLabel=document.getElementById('tcLabel'), tcCap=document.getElementById('tcCap');
+  document.getElementById('tcFlip').addEventListener('click',function(){
+    if(flipped) return;
+    tcBits.forEach(function(b,i){ var v=1-orig[i]; b.textContent=v; b.classList.add('flip'); });
+    flipped=true;
+    tcLabel.textContent='全部反転した(0↔1)。次は +1';
+    tcCap.innerHTML='11111001 になった。まだ途中 ── <b>最後に+1</b>を忘れると間違い。';
+  });
+  document.getElementById('tcPlus').addEventListener('click',function(){
+    if(!flipped){ tcCap.innerHTML='先に「① 全部反転する」を押してね。'; return; }
+    if(plused) return;
+    // 11111001 + 1 = 11111010
+    var res=[1,1,1,1,1,0,1,0];
+    tcBits.forEach(function(b,i){ b.textContent=res[i]; b.classList.remove('flip'); b.classList.add('plus'); });
+    plused=true;
+    tcLabel.textContent='完成! これが −6';
+    tcCap.innerHTML='<b>11111010 = −6</b>。先頭が1なのでマイナスだと分かる。';
+  });
+  document.getElementById('tcReset').addEventListener('click',function(){
+    flipped=false; plused=false;
+    tcBits.forEach(function(b,i){ b.textContent=orig[i]; b.classList.remove('flip','plus'); });
+    tcLabel.textContent='まず +6 を8ビットの2進数で書く';
+    tcCap.innerHTML='先頭ビットが1なら「マイナスの数」。だから読むときも先頭を最初に見る。';
+  });
+
+  // 隠す→開く
+  document.querySelectorAll('.reveal-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.getElementById(b.dataset.target).classList.add('open'); b.style.display='none';
+    });
+  });
+  // クイズ
+  document.querySelectorAll('.quiz').forEach(function(q){
+    var ans=parseInt(q.dataset.answer,10), fb=q.querySelector('.feedback');
+    q.querySelectorAll('.opt').forEach(function(o){
+      o.addEventListener('click',function(){
+        var i=parseInt(o.dataset.i,10);
+        q.querySelectorAll('.opt').forEach(function(x){x.disabled=true;});
+        if(i===ans){o.classList.add('correct'); fb.className='feedback show ok'; fb.textContent='正解! 8+2 = 10 なので 1010。';}
+        else{o.classList.add('wrong'); q.querySelector('.opt[data-i="'+ans+'"]').classList.add('correct'); fb.className='feedback show ng'; fb.textContent='惜しい。8+2=10 だから 1010。各桁は 8,4,2,1 の重み。';}
+      });
+    });
+  });
+
+})();
+</script>
+</body>
+</html>

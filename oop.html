@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>オブジェクト指向 ── サーティファイ2級 対策</title>
+<style>
+:root{
+  --sumi:#1B2A3A; --ai:#24405C; --ai-soft:#3A5A7D; --kinari:#F7F4EC; --card:#FFFFFF;
+  --enji:#9E2B36; --enji-soft:#C6717A; --shu:#E24A2B; --line:#D8D2C4; --ink2:#5A6B7D;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+body{margin:0; color:var(--sumi); background:var(--kinari); font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif; font-size:15px; line-height:1.8;}
+.wrap{max-width:720px; margin:0 auto; padding:0 16px 72px;}
+header{background:var(--sumi); color:var(--kinari); padding:20px 16px 16px; position:relative;}
+header .inner{max-width:720px; margin:0 auto;}
+.eyebrow{font-size:11px; letter-spacing:.28em; color:var(--enji-soft); margin-bottom:6px;}
+header h1{margin:0; font-family:"Hiragino Mincho ProN","Noto Serif JP",serif; font-size:25px; font-weight:600; letter-spacing:.02em;}
+header h1 .en{display:block; font-size:12px; letter-spacing:.24em; color:#9FB0C4; font-family:sans-serif; font-weight:400; margin-top:4px;}
+.rubytoggle{position:absolute; top:16px; right:14px; display:flex; align-items:center; gap:6px; font-size:11px; color:#9FB0C4; cursor:pointer; user-select:none;}
+.rubytoggle input{width:32px; height:18px; accent-color:var(--enji-soft);}
+ruby rt{font-size:.55em; color:var(--enji); font-weight:400;}
+body:not(.ruby-on) ruby rt{visibility:hidden;}
+.lead{background:var(--card); border:1px solid var(--line); border-left:4px solid var(--enji); border-radius:0 8px 8px 0; padding:12px 16px; margin:18px 0; font-size:14px;}
+.lead b{color:var(--enji);}
+h2{font-family:"Hiragino Mincho ProN","Noto Serif JP",serif; font-size:19px; font-weight:600; color:var(--sumi); margin:30px 0 4px; display:flex; align-items:baseline; gap:10px;}
+h2 .idx{font-family:sans-serif; font-size:12px; color:var(--enji); letter-spacing:.1em; border:1px solid var(--enji); border-radius:3px; padding:1px 7px; flex-shrink:0;}
+h2 + .sec-sub{font-size:12.5px; color:var(--ink2); margin:0 0 10px;}
+.demo{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin:8px 0 6px;}
+/* signature: クラス→インスタンス */
+.oostage{display:flex; gap:14px; align-items:flex-start;}
+.classbox{flex:0 0 130px; border:2px dashed var(--enji); border-radius:10px; padding:10px; background:#FBF3F0;}
+.classbox .ctag{font-size:10px; letter-spacing:.1em; color:var(--enji); font-weight:700; text-align:center; margin-bottom:6px;}
+.classcard{background:var(--card); border:1.5px solid var(--enji); border-radius:8px; overflow:hidden;}
+.classcard .cname{background:var(--enji); color:#fff; font-weight:700; text-align:center; padding:5px; font-size:13px;}
+.classcard .csec{padding:6px 8px; font-size:11px; border-bottom:1px solid var(--line);}
+.classcard .csec:last-child{border-bottom:none;}
+.classcard .csec .lbl{color:var(--ink2); font-size:9.5px; display:block;}
+.instances{flex:1; min-height:160px; display:flex; flex-wrap:wrap; gap:8px; align-content:flex-start;}
+.inst{width:calc(50% - 4px); background:var(--card); border:1.5px solid var(--ai); border-radius:8px; overflow:hidden; opacity:0; transform:scale(.7); transition:.35s;}
+.inst.show{opacity:1; transform:scale(1);}
+.inst .iname{background:var(--ai); color:#fff; font-weight:700; text-align:center; padding:4px; font-size:11.5px;}
+.inst .iattr{padding:5px 7px; font-size:10.5px; font-family:monospace;}
+.inst .iattr .v{color:var(--shu); font-weight:700;}
+.arrow-lbl{text-align:center; font-size:11px; color:var(--ink2); margin:8px 0 0;}
+.ctl{display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; justify-content:center;}
+.btn{font-family:inherit; font-size:13px; font-weight:600; cursor:pointer; border:1.5px solid var(--ai); background:var(--card); color:var(--ai); border-radius:7px; padding:8px 16px; transition:.15s;}
+.btn:hover{background:var(--ai); color:#fff;}
+.btn.primary{background:var(--ai); color:#fff;} .btn.primary:hover{background:var(--sumi); border-color:var(--sumi);}
+.cap{text-align:center; font-size:12.5px; color:var(--ink2); margin-top:12px; min-height:2.6em;}
+.cap b{color:var(--enji);}
+table.t{width:100%; border-collapse:collapse; margin:6px 0; font-size:13px; background:var(--card); border-radius:8px; overflow:hidden;}
+table.t th{background:var(--ai); color:#fff; padding:7px 9px; text-align:left; font-size:12.5px;}
+table.t td{border:1px solid var(--line); padding:7px 9px;} table.t td:first-child{font-weight:700; color:var(--ai); white-space:nowrap;}
+.terms{border:1px solid var(--line); border-radius:8px; margin:7px 0; overflow:hidden; background:var(--card);}
+.terms summary{list-style:none; cursor:pointer; padding:11px 14px; display:flex; align-items:center; gap:10px; font-weight:700; font-size:14px;}
+.terms summary::-webkit-details-marker{display:none;}
+.terms .chev{margin-left:auto; color:var(--ink2); font-size:12px; transition:.2s;}
+.terms[open] .chev{transform:rotate(180deg);}
+.terms .tdetail{padding:0 14px 12px; font-size:13.5px;}
+.mnemonic{background:var(--sumi); color:var(--kinari); border-radius:10px; padding:14px 16px; margin:16px 0;}
+.mnemonic .ttl{font-size:12px; letter-spacing:.15em; color:var(--enji-soft); margin-bottom:8px;}
+.mnemonic .big{font-family:"Hiragino Mincho ProN","Noto Serif JP",serif; font-size:16px; line-height:1.9;}
+.mnemonic .big .u{border-bottom:2px solid var(--shu); padding-bottom:1px;}
+.recall{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:14px 0;}
+.recall .q{font-weight:600; font-size:14.5px;}
+.hidden-a{margin-top:8px; background:#FBF3F0; border:1.5px dashed var(--shu); border-radius:7px; padding:0 12px; max-height:0; overflow:hidden; transition:max-height .3s ease, padding .3s ease;}
+.hidden-a.open{max-height:240px; padding:10px 12px;}
+.hidden-a .lbl{font-size:11px; font-weight:700; color:var(--shu); letter-spacing:.08em;}
+.recall .btn{margin-top:9px; font-size:12.5px; padding:6px 14px;}
+.quiz{background:var(--card); border:1px solid var(--line); border-top:4px solid var(--enji); border-radius:8px; padding:15px 16px; margin:16px 0;}
+.quiz .qh{font-size:12px; letter-spacing:.12em; color:var(--enji); font-weight:700; margin-bottom:8px;}
+.quiz .qtext{font-weight:600; font-size:15px; margin-bottom:10px;}
+.opt{display:block; width:100%; text-align:left; font-family:inherit; font-size:14px; border:1.5px solid var(--line); background:var(--kinari); border-radius:7px; padding:10px 13px; margin:7px 0; cursor:pointer; transition:.12s; color:var(--sumi);}
+.opt:hover{border-color:var(--ai-soft);}
+.opt.correct{border-color:#2E7D5B; background:#E8F5EE;} .opt.wrong{border-color:var(--shu); background:#FBECE8;}
+.opt:disabled{cursor:default;}
+.feedback{margin-top:8px; font-size:13px; padding:9px 12px; border-radius:7px; display:none;}
+.feedback.show{display:block;} .feedback.ok{background:#E8F5EE; color:#1E5C40;} .feedback.ng{background:#FBECE8; color:#9E2B36;}
+.nav-back{display:inline-block; margin:16px 0 0; font-size:13px; color:var(--ai); text-decoration:none;}
+.nav-back:hover{text-decoration:underline;}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <label class="rubytoggle"><input type="checkbox" id="rubyChk"><span>ふりがな</span></label>
+    <div class="eyebrow">サーティファイ2級 開発技術</div>
+    <h1>オブジェクト<ruby>指向<rt>しこう</rt></ruby><span class="en">OBJECT-ORIENTED PROGRAMMING</span></h1>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="lead">
+オブジェクト指向は言葉が難しく見えるが、核は<b>「設計図から実物を作る」</b>だけ。<b>クラス=設計図(たい焼きの型)</b>、<b>インスタンス=実物(焼けたたい焼き)</b>。1つの型から、中身の違う実物がいくつもできる。下で動かして確認できる。
+</div>
+
+<!-- signature: クラス→インスタンス -->
+<h2><span class="idx">図解</span>設計図から実物を作る</h2>
+<p class="sec-sub">クラス(左の設計図)から、インスタンス(右の実物)を生成する。同じ型でも属性の値は別々。</p>
+<div class="demo">
+  <div class="oostage">
+    <div class="classbox">
+      <div class="ctag">クラス(設計図)</div>
+      <div class="classcard">
+        <div class="cname">ネコ</div>
+        <div class="csec"><span class="lbl">属性(データ)</span>名前・年齢</div>
+        <div class="csec"><span class="lbl">メソッド(操作)</span>鳴く()</div>
+      </div>
+    </div>
+    <div class="instances" id="instances">
+      <div class="inst" data-i="0"><div class="iname">ネコ #1</div><div class="iattr">名前=<span class="v">タマ</span><br>年齢=<span class="v">3</span></div></div>
+      <div class="inst" data-i="1"><div class="iname">ネコ #2</div><div class="iattr">名前=<span class="v">ミケ</span><br>年齢=<span class="v">5</span></div></div>
+      <div class="inst" data-i="2"><div class="iname">ネコ #3</div><div class="iattr">名前=<span class="v">クロ</span><br>年齢=<span class="v">1</span></div></div>
+      <div class="inst" data-i="3"><div class="iname">ネコ #4</div><div class="iattr">名前=<span class="v">シロ</span><br>年齢=<span class="v">7</span></div></div>
+    </div>
+  </div>
+  <div class="ctl">
+    <button class="btn primary" id="btnMake">実物を1つ作る</button>
+    <button class="btn" id="btnReset">リセット</button>
+  </div>
+  <div class="cap" id="cap">同じ「ネコ」クラスから、名前や年齢が違う実物(インスタンス)が生まれる。</div>
+</div>
+
+<table class="t">
+  <tr><th>用語</th><th>意味(たい焼きで例えると)</th></tr>
+  <tr><td>クラス</td><td>設計図・型(たい焼きの型)</td></tr>
+  <tr><td>インスタンス</td><td>実物(焼けた1個のたい焼き)</td></tr>
+  <tr><td>属性</td><td>持っているデータ(名前・年齢)</td></tr>
+  <tr><td>メソッド</td><td>できる操作(鳴く・歩く)</td></tr>
+</table>
+
+<h2><span class="idx">詳細</span>3つの柱(タップで開く)</h2>
+<p class="sec-sub">オブジェクト指向の代表的な3つの考え方。</p>
+<details class="terms"><summary><ruby>継承<rt>けいしょう</rt></ruby><span class="chev">▼</span></summary>
+  <div class="tdetail">親クラスの性質を子クラスが受け継ぐこと。「動物」クラスを継いで「ネコ」クラスを作れば、共通部分を書き直さなくてよい。<b>再利用</b>のための仕組み。</div>
+</details>
+<details class="terms"><summary>カプセル化<span class="chev">▼</span></summary>
+  <div class="tdetail">データ(属性)を外から直接いじれないよう隠し、決められたメソッド経由でのみ操作させること。安全性が上がる。「中身を隠して、窓口だけ開ける」。</div>
+</details>
+<details class="terms"><summary><ruby>多態性<rt>たたいせい</rt></ruby>(ポリモーフィズム)<span class="chev">▼</span></summary>
+  <div class="tdetail">同じ命令でも、相手によって動きが変わること。「鳴く()」と言えば、ネコは「ニャー」、イヌは「ワン」と、それぞれに合った動きをする。</div>
+</details>
+
+<div class="mnemonic">
+  <div class="ttl">合言葉 ── クラスとインスタンス</div>
+  <div class="big"><span class="u">クラスは設計図</span>、<span class="u">インスタンスは実物</span>。型は1つ、実物はいくつも</div>
+</div>
+
+<!-- 隠す→開く -->
+<h2><span class="idx">確認</span>思い出せる?</h2>
+<div class="recall">
+  <div class="q">Q. 「同じ"鳴く"命令でも、ネコはニャー、イヌはワンと動く」。これは何と呼ぶ?</div>
+  <div class="hidden-a" id="ha1">
+    <span class="lbl">こたえ</span><br>
+    <b>多態性(ポリモーフィズム)</b>。同じメッセージ(命令)に対して、オブジェクトごとに異なる振る舞いをすること。継承(性質を受け継ぐ)・カプセル化(中身を隠す)と混同しないように。
+  </div>
+  <button class="btn reveal-btn" data-target="ha1">こたえを見る</button>
+</div>
+
+<!-- クイズ -->
+<h2><span class="idx">クイズ</span>その場で1問</h2>
+<div class="quiz" data-answer="1">
+  <div class="qh">MINI QUIZ ─ 1問だけ</div>
+  <div class="qtext">「クラスから実際に作られた"実物"」を何と呼ぶ?</div>
+  <button class="opt" data-i="0">メソッド</button>
+  <button class="opt" data-i="1">インスタンス</button>
+  <button class="opt" data-i="2">属性</button>
+  <div class="feedback"></div>
+</div>
+
+
+<a class="nav-back" href="index.html">← 分野の一覧へ戻る</a>
+</div>
+
+<script>
+(function(){
+  document.getElementById('rubyChk').addEventListener('change',function(e){
+    document.body.classList.toggle('ruby-on', e.target.checked);
+  });
+  var insts=[].slice.call(document.querySelectorAll('#instances .inst'));
+  var made=0, cap=document.getElementById('cap');
+  document.getElementById('btnMake').addEventListener('click',function(){
+    if(made>=insts.length){cap.innerHTML='もう4つ作ったよ。<b>1つの型から実物はいくつでも</b>。'; return;}
+    insts[made].classList.add('show'); made++;
+    cap.innerHTML='実物を'+made+'個 作った。名前・年齢は実物ごとに<b>別々の値</b>を持つ。';
+  });
+  document.getElementById('btnReset').addEventListener('click',function(){
+    insts.forEach(function(x){x.classList.remove('show');}); made=0;
+    cap.innerHTML='同じ「ネコ」クラスから、名前や年齢が違う実物(インスタンス)が生まれる。';
+  });
+  document.querySelectorAll('.reveal-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.getElementById(b.dataset.target).classList.add('open'); b.style.display='none';
+    });
+  });
+  document.querySelectorAll('.quiz').forEach(function(q){
+    var ans=parseInt(q.dataset.answer,10), fb=q.querySelector('.feedback');
+    q.querySelectorAll('.opt').forEach(function(o){
+      o.addEventListener('click',function(){
+        var i=parseInt(o.dataset.i,10);
+        q.querySelectorAll('.opt').forEach(function(x){x.disabled=true;});
+        if(i===ans){o.classList.add('correct'); fb.className='feedback show ok'; fb.textContent='正解! クラス(設計図)から作られた実物=インスタンス。';}
+        else{o.classList.add('wrong'); q.querySelector('.opt[data-i="'+ans+'"]').classList.add('correct'); fb.className='feedback show ng'; fb.textContent='惜しい。実物はインスタンス。属性=データ、メソッド=操作。';}
+      });
+    });
+  });
+
+})();
+</script>
+</body>
+</html>

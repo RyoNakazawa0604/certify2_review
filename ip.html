@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPアドレスとサブネット ── サーティファイ2級 対策</title>
+<style>
+:root{
+  --sumi:#1B2A3A; --ai:#24405C; --ai-soft:#3A5A7D; --kinari:#F7F4EC; --card:#FFFFFF;
+  --enji:#9E2B36; --enji-soft:#C6717A; --shu:#E24A2B; --line:#D8D2C4; --ink2:#5A6B7D;
+  --nw:#24405C; --host:#2E7D5B;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+body{margin:0; color:var(--sumi); background:var(--kinari); font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif; font-size:15px; line-height:1.8;}
+.wrap{max-width:720px; margin:0 auto; padding:0 16px 72px;}
+header{background:var(--sumi); color:var(--kinari); padding:20px 16px 16px; position:relative;}
+header .inner{max-width:720px; margin:0 auto;}
+.eyebrow{font-size:11px; letter-spacing:.28em; color:var(--enji-soft); margin-bottom:6px;}
+header h1{margin:0; font-family:"Hiragino Mincho ProN","Noto Serif JP",serif; font-size:25px; font-weight:600; letter-spacing:.02em;}
+header h1 .en{display:block; font-size:12px; letter-spacing:.24em; color:#9FB0C4; font-family:sans-serif; font-weight:400; margin-top:4px;}
+.rubytoggle{position:absolute; top:16px; right:14px; display:flex; align-items:center; gap:6px; font-size:11px; color:#9FB0C4; cursor:pointer; user-select:none;}
+.rubytoggle input{width:32px; height:18px; accent-color:var(--enji-soft);}
+ruby rt{font-size:.55em; color:var(--enji); font-weight:400;}
+body:not(.ruby-on) ruby rt{visibility:hidden;}
+.lead{background:var(--card); border:1px solid var(--line); border-left:4px solid var(--enji); border-radius:0 8px 8px 0; padding:12px 16px; margin:18px 0; font-size:14px;}
+.lead b{color:var(--enji);}
+h2{font-family:"Hiragino Mincho ProN","Noto Serif JP",serif; font-size:19px; font-weight:600; color:var(--sumi); margin:30px 0 4px; display:flex; align-items:baseline; gap:10px;}
+h2 .idx{font-family:sans-serif; font-size:12px; color:var(--enji); letter-spacing:.1em; border:1px solid var(--enji); border-radius:3px; padding:1px 7px; flex-shrink:0;}
+h2 + .sec-sub{font-size:12.5px; color:var(--ink2); margin:0 0 10px;}
+.demo{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin:8px 0 6px;}
+/* signature: スライダー連動 */
+.addr{text-align:center; font-family:monospace; font-size:17px; font-weight:700; margin-bottom:4px;}
+.addr .pfx{color:var(--enji);}
+.bitbar{display:flex; height:38px; border-radius:7px; overflow:hidden; border:1.5px solid var(--sumi); margin:10px 0 4px;}
+.bitbar .nwpart{background:var(--nw); transition:width .15s;}
+.bitbar .hostpart{background:var(--host); transition:width .15s;}
+.bitbar .seg{display:flex; align-items:center; justify-content:center; color:#fff; font-size:11px; font-weight:700; white-space:nowrap; overflow:hidden;}
+.barlabels{display:flex; justify-content:space-between; font-size:11px; color:var(--ink2); margin-bottom:14px;}
+.barlabels .nwl{color:var(--nw); font-weight:700;} .barlabels .hl{color:var(--host); font-weight:700;}
+.slider-row{display:flex; align-items:center; gap:12px; margin:10px 0;}
+.slider-row label{font-size:13px; font-weight:700; color:var(--ai); white-space:nowrap;}
+input[type=range]{flex:1; accent-color:var(--enji);}
+.pfxval{font-family:monospace; font-size:20px; font-weight:700; color:var(--enji); min-width:2.4em; text-align:center;}
+.results{display:flex; gap:10px; margin-top:12px;}
+.rescard{flex:1; background:#F3F6FB; border:1.5px solid var(--ai); border-radius:8px; padding:10px; text-align:center;}
+.rescard .rlbl{font-size:11px; color:var(--ink2);}
+.rescard .rval{font-family:monospace; font-size:22px; font-weight:700; color:var(--enji);}
+.rescard.host .rval{color:var(--host);}
+.cap{text-align:center; font-size:12.5px; color:var(--ink2); margin-top:12px; min-height:2.6em;}
+.cap b{color:var(--enji);}
+.btn{font-family:inherit; font-size:13px; font-weight:600; cursor:pointer; border:1.5px solid var(--ai); background:var(--card); color:var(--ai); border-radius:7px; padding:8px 16px; transition:.15s;}
+.btn:hover{background:var(--ai); color:#fff;}
+.formula{background:var(--sumi); color:#fff; border-radius:8px; padding:12px 14px; margin:14px 0; text-align:center; font-size:15px;}
+.formula .f{font-family:monospace; font-size:18px; font-weight:700; color:#fff; letter-spacing:.02em;}
+.formula .why{font-size:11.5px; color:#9FB0C4; margin-top:6px;}
+.formula .why b{color:var(--shu);}
+table.t{width:100%; border-collapse:collapse; margin:6px 0; font-size:13px; background:var(--card); border-radius:8px; overflow:hidden;}
+table.t th{background:var(--ai); color:#fff; padding:7px 9px; text-align:left; font-size:12.5px;}
+table.t td{border:1px solid var(--line); padding:7px 9px;} table.t td:first-child{font-weight:700; color:var(--ai);}
+.recall{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin:14px 0;}
+.recall .q{font-weight:600; font-size:14.5px;}
+.hidden-a{margin-top:8px; background:#FBF3F0; border:1.5px dashed var(--shu); border-radius:7px; padding:0 12px; max-height:0; overflow:hidden; transition:max-height .3s ease, padding .3s ease;}
+.hidden-a.open{max-height:260px; padding:10px 12px;}
+.hidden-a .lbl{font-size:11px; font-weight:700; color:var(--shu); letter-spacing:.08em;}
+.recall .btn{margin-top:9px; font-size:12.5px; padding:6px 14px;}
+.quiz{background:var(--card); border:1px solid var(--line); border-top:4px solid var(--enji); border-radius:8px; padding:15px 16px; margin:16px 0;}
+.quiz .qh{font-size:12px; letter-spacing:.12em; color:var(--enji); font-weight:700; margin-bottom:8px;}
+.quiz .qtext{font-weight:600; font-size:15px; margin-bottom:10px;}
+.opt{display:block; width:100%; text-align:left; font-family:inherit; font-size:14px; border:1.5px solid var(--line); background:var(--kinari); border-radius:7px; padding:10px 13px; margin:7px 0; cursor:pointer; transition:.12s; color:var(--sumi);}
+.opt:hover{border-color:var(--ai-soft);}
+.opt.correct{border-color:#2E7D5B; background:#E8F5EE;} .opt.wrong{border-color:var(--shu); background:#FBECE8;}
+.opt:disabled{cursor:default;}
+.feedback{margin-top:8px; font-size:13px; padding:9px 12px; border-radius:7px; display:none;}
+.feedback.show{display:block;} .feedback.ok{background:#E8F5EE; color:#1E5C40;} .feedback.ng{background:#FBECE8; color:#9E2B36;}
+.nav-back{display:inline-block; margin:16px 0 0; font-size:13px; color:var(--ai); text-decoration:none;}
+.nav-back:hover{text-decoration:underline;}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <label class="rubytoggle"><input type="checkbox" id="rubyChk"><span>ふりがな</span></label>
+    <div class="eyebrow">サーティファイ2級 ネットワーク</div>
+    <h1>IPアドレスとサブネット<span class="en">IP ADDRESS & SUBNET</span></h1>
+  </div>
+</header>
+
+<div class="wrap">
+<div class="lead">
+IPアドレスは32ビット。前半が<b>ネットワーク部(町名)</b>、後半が<b>ホスト部(番地)</b>。どこで区切るかを決めるのが <b>/n</b>。区切りを動かすと、置ける端末の数が変わる。下のスライダーで確認できる。
+</div>
+
+<!-- signature: スライダー連動 -->
+<h2><span class="idx">図解</span>区切りを動かしてみる</h2>
+<p class="sec-sub">/n のスライダーを左右に動かすと、ネットワーク部とホスト部の境界と、使える台数が連動して変わる。</p>
+<div class="demo">
+  <div class="addr">192.168.1.0 <span class="pfx" id="pfxText">/26</span></div>
+  <div class="bitbar">
+    <div class="nwpart seg" id="nwSeg">ネットワーク部</div>
+    <div class="hostpart seg" id="hostSeg">ホスト部</div>
+  </div>
+  <div class="barlabels"><span class="nwl">← ネットワーク部(町名)</span><span class="hl">ホスト部(番地) →</span></div>
+  <div class="slider-row">
+    <label>/n =</label>
+    <input type="range" id="pfx" min="24" max="30" value="26" step="1">
+    <span class="pfxval" id="pfxNum">26</span>
+  </div>
+  <div class="results">
+    <div class="rescard"><div class="rlbl">ホスト部のビット</div><div class="rval" id="hbits">6</div></div>
+    <div class="rescard host"><div class="rlbl">使える台数</div><div class="rval" id="hosts">62</div></div>
+  </div>
+  <div class="cap" id="cap"><b>/n を大きくする</b>ほどネットワーク部が増え、置ける台数は減る。</div>
+</div>
+
+<div class="formula">
+  <div class="f">使える台数 = 2<sup>(32−n)</sup> − 2</div>
+  <div class="why">2つ引くのは、<b>全ビット0(ネットワークアドレス)</b>と<b>全ビット1(ブロードキャスト)</b>は端末に使えないから</div>
+</div>
+
+<table class="t">
+  <tr><th>覚えておく</th><th>値</th></tr>
+  <tr><td>プライベートIP</td><td>10.x / 172.16〜31.x / 192.168.x</td></tr>
+  <tr><td>/24 の台数</td><td>2⁸−2 = 254</td></tr>
+  <tr><td>/26 の区切り</td><td>0・64・128・192 の4ブロック</td></tr>
+</table>
+
+<!-- 隠す→開く -->
+<h2><span class="idx">確認</span>思い出せる?</h2>
+<div class="recall">
+  <div class="q">Q. 192.168.1.100 は /26 のとき、どのサブネットに属する?</div>
+  <div class="hidden-a" id="ha1">
+    <span class="lbl">こたえ</span><br>
+    <b>192.168.1.64/26</b>。/26は64個ごとの区切り(0・64・128・192)。100は 64〜127 の範囲に入るので、その先頭アドレス 64 が属するサブネット。ちなみにこのサブネットで使える台数は 2⁶−2 = <b>62台</b>。
+  </div>
+  <button class="btn reveal-btn" data-target="ha1">こたえを見る</button>
+</div>
+
+<!-- クイズ -->
+<h2><span class="idx">クイズ</span>その場で1問</h2>
+<div class="quiz" data-answer="1">
+  <div class="qh">MINI QUIZ ─ 1問だけ</div>
+  <div class="qtext">/28 のサブネットに置ける端末は何台?</div>
+  <button class="opt" data-i="0">16台</button>
+  <button class="opt" data-i="1">14台</button>
+  <button class="opt" data-i="2">8台</button>
+  <div class="feedback"></div>
+</div>
+
+
+<a class="nav-back" href="index.html">← 分野の一覧へ戻る</a>
+</div>
+
+<script>
+(function(){
+  document.getElementById('rubyChk').addEventListener('change',function(e){
+    document.body.classList.toggle('ruby-on', e.target.checked);
+  });
+
+  // スライダー連動
+  var pfx=document.getElementById('pfx');
+  var nwSeg=document.getElementById('nwSeg'), hostSeg=document.getElementById('hostSeg');
+  var pfxText=document.getElementById('pfxText'), pfxNum=document.getElementById('pfxNum');
+  var hbits=document.getElementById('hbits'), hosts=document.getElementById('hosts'), cap=document.getElementById('cap');
+  function update(){
+    var n=parseInt(pfx.value,10);
+    var hostBits=32-n;
+    var count=Math.pow(2,hostBits)-2;
+    // バーはネットワーク部の割合を n/32 で表現
+    nwSeg.style.width=(n/32*100)+'%';
+    hostSeg.style.width=((32-n)/32*100)+'%';
+    pfxText.textContent='/'+n; pfxNum.textContent=n;
+    hbits.textContent=hostBits; hosts.textContent=count;
+    // 極端なとき短いラベルに
+    nwSeg.textContent = n>=27 ? 'NW' : 'ネットワーク部';
+    hostSeg.textContent = (32-n)<=3 ? 'ホスト' : 'ホスト部';
+    cap.innerHTML='/'+n+' → ホスト部'+hostBits+'ビット → 2<sup>'+hostBits+'</sup>−2 = <b>'+count+'台</b>';
+  }
+  pfx.addEventListener('input',update);
+  update();
+
+  document.querySelectorAll('.reveal-btn').forEach(function(b){
+    b.addEventListener('click',function(){
+      document.getElementById(b.dataset.target).classList.add('open'); b.style.display='none';
+    });
+  });
+  document.querySelectorAll('.quiz').forEach(function(q){
+    var ans=parseInt(q.dataset.answer,10), fb=q.querySelector('.feedback');
+    q.querySelectorAll('.opt').forEach(function(o){
+      o.addEventListener('click',function(){
+        var i=parseInt(o.dataset.i,10);
+        q.querySelectorAll('.opt').forEach(function(x){x.disabled=true;});
+        if(i===ans){o.classList.add('correct'); fb.className='feedback show ok'; fb.textContent='正解! /28はホスト部4ビット → 2⁴−2 = 14台。';}
+        else{o.classList.add('wrong'); q.querySelector('.opt[data-i="'+ans+'"]').classList.add('correct'); fb.className='feedback show ng'; fb.textContent='惜しい。2⁴=16 から、使えない2つ(NWとブロードキャスト)を引いて14台。';}
+      });
+    });
+  });
+
+})();
+</script>
+</body>
+</html>
